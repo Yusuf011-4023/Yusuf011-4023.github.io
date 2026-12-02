@@ -194,6 +194,9 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 
 /* ---------- Pipeline stage (pinned in Task 3) ---------- */
 .scrolly { position: relative; }
+/* Pinned on viewports at least 760 wide and 720 tall (set by pipeline.js); elsewhere it plays as it scrolls past. */
+.scrolly.pinned { height: 230vh; }
+.scrolly.pinned .stage { position: sticky; top: max(72px, calc(50vh - 250px)); }
 .hero .stage .fig { margin-top: var(--s-6); }
 .key li { color: var(--ink-2); transition: color 250ms ease-out; }
 .key li .num { transition: color 250ms ease-out; }
