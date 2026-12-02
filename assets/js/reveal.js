@@ -1,0 +1,35 @@
+// Reveal on scroll: each [data-reveal] block gets .in once when 35% of it is in view
+// (bars grow, lines draw from the left) and its numbers count up.
+import { easeOut, formatPct } from "./lib/count.js";
+
+const motion = document.documentElement.classList.contains("motion");
+
+function countUp(node) {
+  node.querySelectorAll("tspan[data-to]").forEach((t, i) => {
+    const to = parseFloat(t.dataset.to), t0 = performance.now() + 150 + i * 160, dur = 1100;
+    const tick = (now) => {
+      const f = easeOut((now - t0) / dur);
+      t.textContent = formatPct(to, f);
+      if (f < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+const blocks = document.querySelectorAll("[data-reveal]");
+if (motion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in");
+      countUp(e.target);
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.35 });
+  blocks.forEach((n) => io.observe(n));
+} else {
+  blocks.forEach((n) => {
+    n.classList.add("in");
+    n.querySelectorAll("tspan[data-to]").forEach((t) => { t.textContent = formatPct(parseFloat(t.dataset.to), 1); });
+  });
+}
