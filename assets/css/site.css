@@ -212,6 +212,32 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 .motion .out-label:not(.on) { opacity: 0.25; }
 .bar--mine { fill: var(--accent); }
 
+/* ---------- Reveals: everything draws like a plotter, left to right (DESIGN.md §15) ----------
+   Animated lines are targeted by class, never by a [pathLength] selector (Chrome won't restyle those). */
+html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
+.motion .bars .bar { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 160ms + 150ms); }
+.motion .bars .val { opacity: 0; transition: opacity 300ms ease-out calc(var(--i) * 160ms + 250ms); }
+.motion .bars .grow-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms ease-out; }
+.motion .bars .dim { opacity: 0; transition: opacity 400ms ease-out 1350ms; }
+.motion .bars .dim .draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.motion .bars.in .dim .draw-line { animation: draw 700ms ease-out 1350ms both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.bars.in .bar { transform: none; }
+.bars.in .val, .bars.in .dim { opacity: 1; }
+.bars.in .grow-line { stroke-dashoffset: 0; }
+
+.flow li:nth-child(1) { --n: 0; } .flow li:nth-child(2) { --n: 1; } .flow li:nth-child(3) { --n: 2; } .flow li:nth-child(4) { --n: 3; } .flow li:nth-child(5) { --n: 4; }
+.motion .flow li { opacity: 0; transform: translateX(-10px); transition: opacity 400ms ease-out calc(var(--n) * 380ms), transform 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--n) * 380ms); }
+.motion .flow li::after { transform: scaleX(0); transition: transform 380ms ease-out calc(var(--n) * 380ms + 220ms); }
+.flow.in li { opacity: 1; transform: none; }
+.flow.in li::after { transform: none; }
+
+.plan li:nth-child(1) { --n: 0; } .plan li:nth-child(2) { --n: 1; } .plan li:nth-child(3) { --n: 2; } .plan li:nth-child(4) { --n: 3; }
+.motion .plan ol::before { transform: scaleX(0); transition: transform 1400ms cubic-bezier(0.33, 1, 0.68, 1); }
+.motion .plan li { opacity: 0; transition: opacity 400ms ease-out calc(var(--n) * 330ms + 150ms); }
+.plan.in ol::before { transform: none; }
+.plan.in li { opacity: 1; }
+
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
   .nav a { display: none; }
@@ -236,9 +262,11 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
   section { padding-block: var(--s-8); }
   .flow { grid-template-columns: 1fr; gap: var(--s-3); }
   .flow li:not(:last-child)::after { left: var(--s-4); top: 100%; width: 0; height: var(--s-3); border-top: 0; border-left: 1.4px solid var(--ink); transform-origin: 50% 0; }
+  .motion .flow:not(.in) li::after { transform: scaleY(0); }
   .flow li:not(:first-child)::before { left: calc(var(--s-4) - 4px); top: -9px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
   .plan ol { grid-template-columns: 1fr; gap: var(--s-3); }
   .plan ol::before { left: 6px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1.5px solid var(--ink); transform-origin: 50% 0; }
+  .motion .plan:not(.in) ol::before { transform: scaleY(0); }
   .plan li { padding: 0 0 0 var(--s-4); }
   .deeds { grid-template-columns: 1fr; }
 }
