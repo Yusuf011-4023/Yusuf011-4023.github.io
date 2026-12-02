@@ -45,7 +45,9 @@ function readCache(storage) {
 // Fresh cache, then the API, then stale cache, then the committed snapshot. Never throws.
 export async function loadRepos({ fetchJson, storage, now, config }) {
   const cache = readCache(storage);
-  if (cache && now - cache.at < config.cacheMinutes * 60000) return { repos: cache.repos, source: "cache" };
+  if (cache) cache.repos = cache.repos.filter((r) => r && typeof r.url === "string" && r.url.startsWith("https://github.com/"));
+  const age = cache ? now - cache.at : -1;
+  if (cache && age >= 0 && age < config.cacheMinutes * 60000) return { repos: cache.repos, source: "cache" };
   try {
     const repos = prepareRepos(await fetchJson(config.apiUrl), config);
     try { storage.setItem(CACHE_KEY, JSON.stringify({ at: now, repos })); } catch { /* storage full or blocked */ }

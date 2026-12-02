@@ -1,6 +1,7 @@
 // Reveal on scroll: each [data-reveal] block gets .in once when 35% of it is in view
 // (bars grow, lines draw from the left) and its numbers count up.
 import { easeOut, formatPct } from "./lib/count.js";
+import { shouldReveal } from "./lib/reveal-core.js";
 
 const motion = document.documentElement.classList.contains("motion");
 
@@ -20,12 +21,12 @@ const blocks = document.querySelectorAll("[data-reveal]");
 if (motion && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (!e.isIntersecting) continue;
+      if (!shouldReveal({ ratio: e.intersectionRatio, visibleHeight: e.intersectionRect.height, viewport: innerHeight })) continue;
       e.target.classList.add("in");
       countUp(e.target);
       io.unobserve(e.target);
     }
-  }, { threshold: 0.35 });
+  }, { threshold: [0, 0.1, 0.2, 0.35] });
   blocks.forEach((n) => io.observe(n));
 } else {
   blocks.forEach((n) => {

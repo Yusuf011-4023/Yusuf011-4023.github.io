@@ -71,3 +71,7 @@ export function scrollProgress({ scrollY, top, height, stageHeight, stickTop, vi
 
 // Pin only where the whole stage fits: wide enough for the desktop drawing and tall enough to hold it.
 export const shouldPin = (width, height) => width >= 760 && height >= 720;
+
+// Browser toolbars growing or shrinking during scroll change the height by up to ~100px.
+// Re-deciding the pin then would make the page jump, so only a real resize re-decides it.
+export const pinNeedsRecheck = (prev, next) => prev.width !== next.width || Math.abs(prev.height - next.height) > 120;

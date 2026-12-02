@@ -95,3 +95,15 @@ test("ignores a corrupt cache entry", async () => {
   const res = await loadRepos({ fetchJson: api(RAW), storage: fakeStorage({ [CACHE_KEY]: "{not json" }), now: NOW, config: CONFIG });
   assert.equal(res.source, "api");
 });
+
+test("cached repos are re-checked for GitHub links", async () => {
+  const storage = fakeStorage(cached(5, [{ name: "x", title: "x", description: "", language: "", url: "javascript:alert(1)" }, { name: "ok", title: "ok", description: "", language: "", url: "https://github.com/Yusuf011-4023/ok" }]));
+  const res = await loadRepos({ fetchJson: async () => { throw new Error("no"); }, storage, now: NOW, config: CONFIG });
+  assert.deepEqual(res.repos.map((r) => r.name), ["ok"]);
+});
+
+test("a cache dated in the future is not treated as fresh", async () => {
+  const storage = fakeStorage(cached(-60 * 24, []));
+  const res = await loadRepos({ fetchJson: api(RAW), storage, now: NOW, config: CONFIG });
+  assert.equal(res.source, "api");
+});
