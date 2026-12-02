@@ -165,7 +165,9 @@ if (scrolly && wide && tall) {
     }, { passive: true });
   }
   addEventListener("resize", layout);
-  // Fonts or images arriving can move the figure; re-measure when the page's height changes.
-  new ResizeObserver(() => { measure(); frame(); }).observe(document.body);
+  // Fonts or images arriving can move or resize the figure; re-measure when the page or the stage changes size.
+  const ro = new ResizeObserver(() => { measure(); frame(); });
+  ro.observe(document.body);
+  ro.observe(stage);
   layout();
 }
