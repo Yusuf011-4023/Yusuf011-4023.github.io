@@ -12,8 +12,6 @@ const SITE = "https://yusuf011-4023.github.io/";
 
 // Files that later tasks create. Each task removes its entries; Task 8 asserts this list is empty.
 export const PENDING = new Set([
-  "cv/Yusuf-Aslam-CV.pdf",
-  "favicon.svg",
 ]);
 
 function walk(dir, ext, out = []) {
@@ -98,3 +96,13 @@ test("every local href and src resolves", () => {
     }
   }
 });
+
+test("SEO files, social preview and CV exist", () => {
+  const read = (f) => readFileSync(join(ROOT, f), "utf8");
+  assert.match(read("robots.txt"), /^Sitemap: https:\/\/yusuf011-4023\.github\.io\/sitemap\.xml$/m);
+  const sitemap = read("sitemap.xml");
+  for (const path of ["", "placement-tracker/", "trading-bot/"]) assert.ok(sitemap.includes(`<loc>${SITE}${path}</loc>`), `sitemap lists /${path}`);
+  for (const f of ["cv/Yusuf-Aslam-CV.pdf", "assets/img/og.png", "favicon.svg", "404.html"]) assert.ok(existsSync(join(ROOT, f)), f);
+});
+
+test("every planned file now exists", () => assert.deepEqual([...PENDING], []));

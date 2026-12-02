@@ -137,6 +137,8 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 /* The returns are written in the caption too; once the chart is drawn they stay for screen readers only. */
 .bars svg:not(:empty) ~ .figcap .fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .placeholder { grid-column: 9 / span 4; margin: var(--s-6) 0 0; border: 1.5px dashed var(--line); border-radius: var(--r); min-height: 220px; display: grid; place-items: center; padding: var(--s-3); text-align: center; color: var(--ink-2); font-size: var(--t-sm); }
+.dash { grid-column: 9 / span 4; margin: var(--s-6) 0 0; align-self: start; }
+.dash img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: var(--r); }
 .rules { grid-column: 1 / -1; margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1) var(--s-3); font-size: var(--t-sm); color: var(--ink-2); }
 .rules li::before { content: "+"; font-family: var(--mono); color: var(--accent); margin-right: 8px; }
 
@@ -258,7 +260,7 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .nav a { display: none; }
   .nav a.keep { display: inline-block; }
   .hero { padding-block: var(--s-4) var(--s-6); }
-  .hero h1, .hero .lead, .intro, .bars, .placeholder, .agent, .repos, .close .h2, .case-head h1, .case-head .lead, .prose { grid-column: 1 / -1; }
+  .hero h1, .hero .lead, .intro, .bars, .placeholder, .dash, .agent, .repos, .close .h2, .case-head h1, .case-head .lead, .prose { grid-column: 1 / -1; }
   .case-head { padding-block: var(--s-6) var(--s-6); }
   .case-head h1 { font-size: 2.45rem; line-height: 1.06; }
   .case-head .lead { font-size: 1.0625rem; }
