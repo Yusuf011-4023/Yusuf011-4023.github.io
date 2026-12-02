@@ -57,7 +57,7 @@ p, li, figcaption { text-wrap: pretty; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--s-2); }
 .brand { font-weight: 700; font-size: var(--t-1); text-decoration: none; letter-spacing: -0.01em; padding-block: 10px; }
 .nav { display: flex; align-items: center; gap: var(--s-1); }
-.nav a { padding: 12px 10px; text-decoration: none; color: var(--ink-2); font-weight: 500; }
+.nav a { padding: 12px 10px; min-width: 44px; text-align: center; text-decoration: none; color: var(--ink-2); font-weight: 500; }
 .nav a:hover { color: var(--ink); text-decoration: underline; }
 .toggle { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--hair); background: transparent; color: var(--ink); border-radius: var(--r); cursor: pointer; }
 .toggle:hover { border-color: var(--ink); }
@@ -90,6 +90,8 @@ html:not(.js) .toggle { display: none; }
 .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
 .fig .wide { aspect-ratio: 860 / 330; }
 .fig .tall { aspect-ratio: 340 / 650; display: none; }
+/* On small tablets the tall drawing would grow far past the screen; keep it within one screen height. */
+.fig svg.tall { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }
 .key { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
 .key li { display: grid; grid-template-columns: 2rem 1fr; gap: var(--s-1); padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: var(--t-sm); line-height: 1.45; }
 .key .num { font-size: var(--t-cap); color: var(--accent); padding-top: 2px; }
@@ -99,8 +101,8 @@ html:not(.js) .toggle { display: none; }
 /* ---------- Drawing strokes ---------- */
 .d-ink { stroke: var(--ink); fill: none; stroke-width: 1.4; }
 .d-ink-fill { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
-.d-side { fill: color-mix(in oklab, var(--line) 18%, var(--surface)); stroke: var(--ink); stroke-width: 1.4; }
-.d-top { fill: color-mix(in oklab, var(--line) 8%, var(--surface)); stroke: var(--ink); stroke-width: 1.4; }
+.d-side { fill: var(--surface); fill: color-mix(in oklab, var(--line) 18%, var(--surface)); stroke: var(--ink); stroke-width: 1.4; }
+.d-top { fill: var(--surface); fill: color-mix(in oklab, var(--line) 8%, var(--surface)); stroke: var(--ink); stroke-width: 1.4; }
 .d-line { stroke: var(--line); fill: none; stroke-width: 1; }
 .d-dash { stroke: var(--line); fill: none; stroke-width: 1.2; stroke-dasharray: 5 4; }
 .d-red { stroke: var(--accent); fill: none; stroke-width: 1.4; }
@@ -289,3 +291,14 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .bars svg:not(:empty) ~ .figcap .fallback { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* Printed or saved as PDF: every drawing finished, nothing pinned, no animation. */
+@media print {
+  * { transition: none !important; animation: none !important; }
+  .motion .flow li, .motion .plan li { opacity: 1; transform: none; }
+  .motion .flow li::after, .motion .plan ol::before, .motion .bars .bar { transform: none; }
+  .motion .bars .val, .motion .bars .dim { opacity: 1; }
+  .motion .bars .grow-line, .motion .bars .dim .draw-line { stroke-dashoffset: 0; }
+  .scrolly.pinned { height: auto; }
+  .scrolly.pinned .stage { position: static; }
+  .top .toggle, .skip { display: none; }
+}

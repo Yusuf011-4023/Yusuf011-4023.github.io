@@ -19,6 +19,12 @@ function countUp(node) {
 }
 
 const blocks = document.querySelectorAll("[data-reveal]");
+const finish = (n) => {
+  n.classList.add("in");
+  n.querySelectorAll("tspan[data-to]").forEach((t) => { t.textContent = formatPct(parseFloat(t.dataset.to), 1); });
+};
+// Printing or saving as PDF shows every block finished, scrolled to or not.
+addEventListener("beforeprint", () => blocks.forEach(finish));
 if (motion && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -30,8 +36,5 @@ if (motion && "IntersectionObserver" in window) {
   }, { threshold: [0, 0.1, 0.2, 0.35] });
   blocks.forEach((n) => io.observe(n));
 } else {
-  blocks.forEach((n) => {
-    n.classList.add("in");
-    n.querySelectorAll("tspan[data-to]").forEach((t) => { t.textContent = formatPct(parseFloat(t.dataset.to), 1); });
-  });
+  blocks.forEach(finish);
 }

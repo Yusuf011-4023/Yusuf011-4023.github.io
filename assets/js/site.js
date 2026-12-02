@@ -3,18 +3,27 @@ import { nextTheme, STORAGE_KEY } from "./lib/theme.js";
 
 const root = document.documentElement;
 
-for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    btn.setAttribute("aria-pressed", String(dark));
-  };
-  sync();
+const toggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const sync = () => toggles.forEach((btn) => btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+
+for (const btn of toggles) {
   btn.addEventListener("click", () => {
     root.dataset.theme = nextTheme(root.dataset.theme);
     try { localStorage.setItem(STORAGE_KEY, root.dataset.theme); } catch { /* private mode: choice lasts this page only */ }
     sync();
   });
 }
+sync();
+
+// A page restored by Back/Forward (or open in another tab) may predate the visitor's latest choice.
+const reapply = () => {
+  let stored = null;
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch { /* storage blocked */ }
+  if (stored === "light" || stored === "dark") root.dataset.theme = stored;
+  sync();
+};
+addEventListener("pageshow", (e) => { if (e.persisted) reapply(); });
+addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) reapply(); });
 
 // Spotlight: desktop with a fine pointer, and only when motion is welcome.
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
