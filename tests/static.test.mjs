@@ -66,7 +66,7 @@ const KEY_COPY = {
     "I build software, then I try to prove it wrong.", "2,200", "13 applications", "948", "+25.1%", "+64.9%",
     "Leading people", "mailto:yusuf.aslam2006@gmail.com", "/cv/Yusuf-Aslam-CV.pdf",
   ],
-  "placement-tracker/index.html": ["Please check", "about 2,200 emails", "13", "40+", "labelled sample", "one month of mail", "Claude Code"],
+  "placement-tracker/index.html": ["Please check", "about 2,200 emails", "13 tracked applications", "40+", "labelled sample", "one month of mail", "Claude Code"],
   "trading-bot/index.html": [
     "+25.1%", "+64.9%", "948", "£200", "15%", "split-adjusted", "survivorship", "Code available on request", "Claude Code",
   ],

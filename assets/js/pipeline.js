@@ -1,6 +1,6 @@
 // Fig. 1: the Placement Tracker drawn as a cutaway of its pipeline, wide for desktop and tall for phones.
 // While the visitor scrolls, illustrative dots run through the five stages into 13 records.
-import { STAGES, makeDots, dotState, frameState, scrollProgress, shouldPin } from "./lib/pipeline-core.js";
+import { STAGES, makeDots, dotState, frameState, scrollProgress, shouldPin, pinNeedsRecheck } from "./lib/pipeline-core.js";
 
 const NS = "http://www.w3.org/2000/svg";
 // data-final on #scrolly (the case study) shows the finished drawing with no dots and no pinning.
@@ -155,8 +155,13 @@ if (scrolly && wide && tall) {
     for (const D of drawings) if (D.svg.getBoundingClientRect().width) reached = Math.max(reached, render(D, p));
     keyItems.forEach((li, i) => li.classList.toggle("on", i <= reached));
   };
+  let size = null;
   const layout = () => {
-    scrolly.classList.toggle("pinned", motion && shouldPin(innerWidth, innerHeight));
+    const next = { width: innerWidth, height: innerHeight };
+    if (!size || pinNeedsRecheck(size, next)) {
+      size = next;
+      scrolly.classList.toggle("pinned", motion && shouldPin(next.width, next.height));
+    }
     frame();
   };
 

@@ -75,3 +75,11 @@ test("pins only on wide, tall-enough viewports", () => {
   assert.equal(shouldPin(390, 844), false);
   assert.equal(shouldPin(760, 720), true);
 });
+
+import { pinNeedsRecheck } from "../assets/js/lib/pipeline-core.js";
+
+test("toolbar-sized height changes don't re-decide pinning", () => {
+  assert.equal(pinNeedsRecheck({ width: 1024, height: 710 }, { width: 1024, height: 760 }), false);
+  assert.equal(pinNeedsRecheck({ width: 1024, height: 710 }, { width: 1280, height: 710 }), true);
+  assert.equal(pinNeedsRecheck({ width: 1440, height: 900 }, { width: 1440, height: 650 }), true);
+});

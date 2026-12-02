@@ -15,3 +15,8 @@ test("cubic ease-out runs 0 to 1 and is clamped", () => {
   assert.equal(easeOut(2), 1);
   assert.ok(easeOut(0.5) > 0.5);
 });
+
+test("negative values keep a single minus sign", () => {
+  assert.equal(formatPct(-2.2, 1), "-2.2%");
+  assert.equal(formatPct(0, 1), "+0.0%");
+});

@@ -11,7 +11,6 @@ for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
   const sync = () => {
     const dark = root.dataset.theme === "dark";
     btn.setAttribute("aria-pressed", String(dark));
-    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   };
   root.dataset.theme ||= resolveTheme(readStored(), matchMedia("(prefers-color-scheme: dark)").matches);
   sync();
