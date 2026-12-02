@@ -4,15 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-<title>Yusuf Aslam</title>
-<meta name="description" content="Yusuf Aslam, second-year Computer Science student at Aston University.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Yusuf Aslam · I build software, then I try to prove it wrong</title>
+<meta name="description" content="Second-year Computer Science student at Aston University looking for a 2027/28 placement. My placement tracker turned about 2,200 emails into 13 tracked applications.">
 <link rel="canonical" href="https://yusuf011-4023.github.io/">
-<meta property="og:title" content="Yusuf Aslam">
-<meta property="og:description" content="Yusuf Aslam, second-year Computer Science student at Aston University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yusuf011-4023.github.io/">
+<meta property="og:title" content="Yusuf Aslam · I build software, then I try to prove it wrong">
+<meta property="og:description" content="Second-year Computer Science at Aston University, looking for a 2027/28 placement. 2,200 emails in, 13 applications out.">
 <meta property="og:image" content="https://yusuf011-4023.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/motion-flag.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
 </head>
 <body>
-<main><h1>Yusuf Aslam</h1></main>
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Yusuf Aslam</a>
+    <nav class="nav" aria-label="Site">
+      <a href="#work">Work</a>
+      <a href="#how">How I work</a>
+      <a class="keep" href="/cv/Yusuf-Aslam-CV.pdf">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" data-spotlight>
+    <div class="wrap grid">
+      <h1>I build software, then I try to prove it wrong.</h1>
+      <p class="lead">Second-year Computer Science at Aston University. Looking for a 2027/28 industrial placement in software, defence, finance or AI tools.</p>
+      <p class="readout" aria-hidden="true"><span>2,200 emails in</span><i></i><span>13 applications</span></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
+      </div>
+    </div>
+    <!-- Scroll stage: on desktop the figure holds still while the emails run through the pipeline -->
+    <div class="scrolly" id="scrolly">
+      <div class="stage">
+        <div class="wrap">
+          <figure class="fig" aria-labelledby="fig1">
+            <div>
+              <svg class="wide" id="pipe-wide" role="img" aria-labelledby="fig1"></svg>
+              <svg class="tall" id="pipe-tall" role="img" aria-labelledby="fig1"></svg>
+            </div>
+            <ol class="key" id="key">
+              <li><span class="num">1</span><span>Reads Gmail with read-only access. It never sends, deletes or moves mail.</span></li>
+              <li><span class="num">2</span><span>A local pre-filter drops obvious noise before anything reaches the AI.</span></li>
+              <li><span class="num">3</span><span>Claude Haiku picks out application emails and reads company, role and stage.</span></li>
+              <li><span class="num">4</span><span>Stage rules: never move backwards on their own; anything unsure goes to Please check.</span></li>
+              <li><span class="num">5</span><span>One record per application in SQLite, shown on a local-only dashboard.</span></li>
+            </ol>
+            <figcaption class="figcap" id="fig1"><b>Fig. 1</b> Placement Tracker, first real run: about 2,200 emails went in and 13 tracked applications came out. The moving dots are illustrative; each stands for many emails, and several emails can belong to one application.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="h-tracker">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-tracker">Placement Tracker</h2>
+        <p>A Windows app that reads my Gmail, picks out every email about a placement application, and keeps one accurate record per application, so nothing gets buried.</p>
+      </div>
+      <div class="shot">
+        <img class="shot-light" src="/assets/img/tracker-light.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+        <img class="shot-dark" src="/assets/img/tracker-dark.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+      </div>
+      <ul class="facts">
+        <li><strong class="num">40+</strong>test classes, JUnit 5 and Mockito</li>
+        <li><strong>Java 21</strong>Spring Boot, SQLite and Flyway, plain HTML dashboard</li>
+        <li><strong>Read-only</strong>Gmail access, token encrypted with Windows DPAPI</li>
+        <li><strong>Installer</strong>Starts with Windows and runs from the tray</li>
+      </ul>
+      <p class="links"><a class="textlink" href="/placement-tracker/">Read the case study</a><a href="https://github.com/Yusuf011-4023/placement-tracker">View the code on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="bot" aria-labelledby="h-bot">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-bot">Trading bot</h2>
+        <p>Trades a £200 paper account in US stocks, one decision a day. Before any real money, it had to beat simply holding an index fund. It didn't, and I kept that result.</p>
+      </div>
+      <figure class="bars" data-reveal aria-labelledby="fig2"><svg id="bars" role="img" aria-labelledby="fig2"></svg>
+        <figcaption class="figcap" id="fig2"><b>Fig. 2</b> Total return out of sample, January 2021 to May 2025, on a $260 budget.<span class="fallback"> Buy-and-hold SPY +64.9%; my breakout strategy +25.1%; with news sentiment +28.4%, which didn't hold up, so it stays off.</span></figcaption></figure>
+      <div class="placeholder">Dashboard screenshot goes here, with every sensitive detail blurred and checked before it is published.</div>
+      <ul class="rules">
+        <li><span class="num">948</span> tests, built in 7 test-first phases</li>
+        <li>Runs by itself every trading day</li>
+        <li>At most 5 positions, about 1% at risk per trade</li>
+        <li>No new trades after a 3% loss in a day</li>
+        <li>Full stop after a 15% fall from the peak</li>
+        <li>Stop-losses rest at the broker</li>
+      </ul>
+      <p class="links"><a class="textlink" href="/trading-bot/">Read the case study</a><a href="#contact">Code available on request</a></p>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="h-ai">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-ai">How I direct an AI agent</h2>
+        <p>My Claude Code set-up never changes anything on its own. Hooks load my notes at the start of every session and save each transcript, and two custom skills (inbox sorting and a weekly review) propose changes, then wait for my yes.</p>
+      </div>
+      <ol class="flow" data-reveal aria-label="How a session runs">
+        <li><b>Session starts</b><span>in Claude Code</span></li>
+        <li><b>Hook loads my notes</b><span>context from my vault</span></li>
+        <li><b>Skill proposes a change</b><span>inbox sorting, weekly review</span></li>
+        <li class="gate"><b>My yes</b><span>no answer, no change</span></li>
+        <li><b>Change made</b><span>transcript saved by a hook</span></li>
+      </ol>
+      <details class="agent" id="agent">
+        <summary class="textlink">How the set-up works</summary>
+        <p>When a Claude Code session starts, a hook loads my notes so the agent begins with the right context. When the session ends, another hook saves the full transcript.</p>
+        <p>Two custom skills do the routine work: one sorts my inbox of quick notes, the other runs a weekly review. Both write out the changes they want to make, then stop and wait for my approval.</p>
+        <p>Nothing is changed without my yes. The set-up isn't public yet; I'll link it here once I publish it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="h-how">
+    <div class="wrap grid">
+      <div class="intro"><h2 class="h2" id="h-how">How I work</h2></div>
+      <ol class="steps">
+        <li><b>Plan</b><span>Agree a written design and a task-by-task plan before any code.</span></li>
+        <li><b>Decide</b><span>Set the rules the software must never break.</span></li>
+        <li><b>Build</b><span>Test-first, with Claude Code writing much of the code while I review it.</span></li>
+        <li><b>Prove it wrong</b><span>Run it on real data against a fair benchmark, and say plainly what didn't work.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="lead" aria-labelledby="h-lead">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-lead">Leading people</h2>
+        <p>As President of Aston Snow Club I lead the 2026/27 committee and run the club's trips, from race days to a week-long tour abroad. That means budgets, partners, deadlines and other people's safety.</p>
+      </div>
+      <figure class="plan" data-reveal aria-labelledby="fig3">
+        <ol>
+          <li><b>Info pack</b><span>Coach, flights, train and driving compared for members</span></li>
+          <li><b>£150 deposit</b><span>Secures each member's place</span></li>
+          <li><b>22 Jan 2027</b><span>Balance and add-ons due</span></li>
+          <li class="end"><b>3–10 Apr 2027</b><span>Tour to Les Deux Alpes with an external tour operator</span></li>
+        </ol>
+        <figcaption class="figcap" id="fig3"><b>Fig. 3</b> The 2027 tour I'm running, from first info to departure.</figcaption>
+      </figure>
+      <ul class="deeds">
+        <li><strong><span class="num">12</span> members caught up</strong>When lessons fell behind schedule, I arranged a separate SnowDome session on 26 Nov 2026: club minibus, an approved driver, a passenger and emergency list. It ran, and all 12 got their session.</li>
+        <li><strong>Safety and paperwork</strong>I collect the tour operator's insurance, data protection and risk documents, and write the club's event plans and risk assessments.</li>
+        <li><strong>Race team</strong>Entered a mixed team of five in King's dual-slalom race at Stoke, November 2026.</li>
+        <li><strong>Running the club</strong>Club funds, sponsorships and partnerships, and members' questions, often at short notice.</li>
+      </ul>
+      <p class="also">Also: Junior Coach at Sutton Soccer Coaching since September 2021, coaching players aged 4 to 14 every Saturday.</p>
+    </div>
+  </section>
+
+  <section id="code" aria-labelledby="h-code">
+    <div class="wrap grid">
+      <div class="intro"><h2 class="h3" id="h-code">Other code on GitHub</h2></div>
+      <ul class="repos" id="repos">
+        <li><div><a href="https://github.com/Yusuf011-4023/github-final-project">Simple interest calculator</a><br><span>Shell script that calculates simple interest from principal, rate and time</span></div><span class="num">Shell</span></li>
+        <li><div><a href="https://github.com/Yusuf011-4023/LogisticsShippinhRates">Logistics shipping rates</a><br><span>Python calculator that works out shipping cost from package weight and rate per kg</span></div><span class="num">Python</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="h-contact">
+    <div class="wrap grid">
+      <h2 class="h2" id="h-contact">Looking for a placement student for 2027/28? Let's talk.</h2>
+      <p class="mail"><a href="mailto:yusuf.aslam2006@gmail.com">yusuf.aslam2006@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">© 2026 Yusuf Aslam. Hand-built in HTML, CSS and JavaScript.</div></footer>
 </body>
 </html>
