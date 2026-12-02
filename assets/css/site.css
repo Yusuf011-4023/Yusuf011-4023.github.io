@@ -44,6 +44,7 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 img { max-width: 100%; height: auto; }
+p, li, figcaption { text-wrap: pretty; }
 .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
@@ -222,8 +223,8 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 .case-head .actions { margin-top: var(--s-4); }
 main > section:not(.close):has(.prose) { padding-block: var(--s-8); }
 .prose { grid-column: 1 / span 8; }
-.prose p { margin: var(--s-2) 0 0; max-width: 65ch; }
-.plus { margin: var(--s-2) 0 0; padding: 0; list-style: none; max-width: 65ch; }
+.prose p { margin: var(--s-2) 0 0; max-width: 58ch; }
+.plus { margin: var(--s-2) 0 0; padding: 0; list-style: none; max-width: 58ch; }
 .plus li { position: relative; padding-left: 24px; margin-top: var(--s-1); }
 .plus li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); color: var(--accent); }
 .prose .links { margin-top: var(--s-4); }
@@ -289,5 +290,7 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .motion .plan:not(.in) ol::before { transform: scaleY(0); }
   .plan li { padding: 0 0 0 var(--s-4); }
   .deeds { grid-template-columns: 1fr; }
+  /* Fig. 2 labels are too small to read at phone width, so the caption states the returns in words. */
+  .bars svg:not(:empty) ~ .figcap .fallback { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
