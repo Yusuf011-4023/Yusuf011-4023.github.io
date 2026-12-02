@@ -12,8 +12,6 @@ const SITE = "https://yusuf011-4023.github.io/";
 
 // Files that later tasks create. Each task removes its entries; Task 8 asserts this list is empty.
 export const PENDING = new Set([
-  "placement-tracker/index.html",
-  "trading-bot/index.html",
   "cv/Yusuf-Aslam-CV.pdf",
   "favicon.svg",
 ]);
@@ -69,6 +67,10 @@ const KEY_COPY = {
   "index.html": [
     "I build software, then I try to prove it wrong.", "2,200", "13 applications", "948", "+25.1%", "+64.9%",
     "Leading people", "mailto:yusuf.aslam2006@gmail.com", "/cv/Yusuf-Aslam-CV.pdf",
+  ],
+  "placement-tracker/index.html": ["Please check", "about 2,200 emails", "13", "40+", "labelled sample", "one month of mail", "Claude Code"],
+  "trading-bot/index.html": [
+    "+25.1%", "+64.9%", "948", "£200", "15%", "split-adjusted", "survivorship", "Code available on request", "Claude Code",
   ],
 };
 

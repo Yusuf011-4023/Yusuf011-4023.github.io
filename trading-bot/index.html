@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Trading bot case study · Yusuf Aslam</title>
+<meta name="description" content="A Python bot trading a £200 paper account had to beat simply holding an index fund. It made +25.1% against +64.9% for buy-and-hold, and I kept that result.">
+<link rel="canonical" href="https://yusuf011-4023.github.io/trading-bot/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yusuf011-4023.github.io/trading-bot/">
+<meta property="og:title" content="Trading bot case study · Yusuf Aslam">
+<meta property="og:description" content="+25.1% against +64.9% for buy-and-hold: the rules, what broke, and what I'd do differently.">
+<meta property="og:image" content="https://yusuf011-4023.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/motion-flag.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/bars.js"></script>
+<script type="module" src="/assets/js/reveal.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<!-- Header: the same on every page (index.html, placement-tracker/, trading-bot/, 404.html) -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Yusuf Aslam</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#work">Work</a>
+      <a href="/#how">How I work</a>
+      <a class="keep" href="/cv/Yusuf-Aslam-CV.pdf">CV</a>
+      <a href="/#contact">Contact</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="case-head">
+    <div class="wrap grid">
+      <h1>Trading bot</h1>
+      <p class="lead">A Python bot that trades a £200 paper account in US stocks, one decision a day. Before any real money, it had to beat simply holding an index fund. It didn't: +25.1% against +64.9% out of sample, and I kept that result.</p>
+      <p class="stack">Python · Alpaca broker API · 948 tests · paper account</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com?subject=Trading%20bot%20code">Code available on request</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="problem">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="problem">The problem</h2>
+        <p>Most small trading bots lose to simply buying and holding an index fund once costs are counted. With a small budget, the realistic aim is a working system and an honest answer, not income.</p>
+        <p>So the written spec makes the bot prove itself in stages: first against buy-and-hold on years of past prices, then on a paper (simulated) account, and only after a go-live check would it touch real money. That last switch is mine to make, not the bot's.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="decided">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="decided">What I decided</h2>
+        <p>A budget of £200, set as $260. It only buys (no short selling, no borrowing), trades whole shares in US stocks, and makes one decision a day after the market closes. The strategy buys breakouts across 66 symbols: 16 ETFs and 50 large companies.</p>
+        <p>The risk rules it can never break:</p>
+        <ul class="plus">
+          <li>At most 5 positions, each up to 20% of the budget.</li>
+          <li>About 1% of the budget at risk on any one trade.</li>
+          <li>No new trades after a 3% loss in a day.</li>
+          <li>A full stop after a 15% fall from the peak.</li>
+          <li>Stop-losses rest at the broker, attached to the buy order, so they work while my PC is off. That is also why it trades whole shares: a fractional-share order lasts one day, so its stop-loss would vanish every evening.</li>
+        </ul>
+        <p>The latest 18 months of prices were held back from the start, untouched, for one final test before any real money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="broke">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="broke">What broke on real data</h2>
+        <ul class="plus">
+          <li><strong>News sentiment looked like a win and wasn't.</strong> Adding it lifted the out-of-sample return from +25.1% to +28.4%, but it made no difference in the earlier years, it lost money on the ETF list (+3.9% down to -2.2%), and the VADER scorer rated analyst upgrades and downgrades as neutral. It stays off.</li>
+          <li><strong>A simpler index-trend rule made only +8.9%.</strong> Its 15% full stop tripped in March 2023 and it sat in cash while the market rose.</li>
+          <li><strong>The first fully scheduled run froze</strong> when the laptop went to sleep, and finished on waking, before the market opened. The daily run now also waits up to three minutes for the network before it raises a failure alert.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="numbers">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="numbers">The numbers</h2>
+        <p>Out of sample, 4 January 2021 to 12 May 2025, on the $260 budget, with each year's settings chosen from earlier data only.</p>
+      </div>
+      <figure class="bars" data-reveal aria-labelledby="fig2"><svg data-bars role="img" aria-labelledby="fig2"></svg>
+        <figcaption class="figcap" id="fig2"><b>Fig. 2</b> Total return out of sample, January 2021 to May 2025, on a $260 budget.<span class="fallback"> Buy-and-hold SPY +64.9%; my breakout strategy +25.1%; with news sentiment +28.4%, which didn't hold up, so it stays off.</span></figcaption></figure>
+      <div class="placeholder">Dashboard screenshot goes here, with every sensitive detail blurred and checked before it is published.</div>
+      <ul class="facts">
+        <li><strong class="num">+25.1%</strong>my breakout strategy, out of sample</li>
+        <li><strong class="num">+64.9%</strong>buy-and-hold SPY over the same years</li>
+        <li><strong class="num">948</strong>tests pass; phases 1 to 7 of 8 built test-first</li>
+        <li><strong>Every trading day</strong>runs by itself on the paper account, with alerts, a journal and backups</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="differently">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="differently">What I'd do differently</h2>
+        <ul class="plus">
+          <li><strong>Test on real historical prices, not split-adjusted ones.</strong> Affordability was tested on adjusted prices, which flatter the $260 results by an amount I haven't measured yet.</li>
+          <li><strong>Fix the rules before looking at the test years.</strong> The index-trend rule was chosen after seeing 2021 to 2025, so those years were not a clean test of it.</li>
+          <li><strong>Use the stock list as it was at the time.</strong> The 50 large companies are today's winners (survivorship bias), which flatters the large-company results.</li>
+        </ul>
+        <p>What I'd keep: an untouched holdout, the latest 18 months, set aside from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="built">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="built">How it was built</h2>
+        <p>Python and the Alpaca broker API, with prices from January 2016 to November 2026. Windows Task Scheduler runs it every trading day; it sends Discord alerts, keeps a journal and backups, and has a local read-only dashboard. It follows an 8-phase written spec; phases 1 to 7 are built, and phase 8, the go-live check, is still to come.</p>
+        <p>I built it with Claude Code: I wrote the design and the plan, made the decisions, and reviewed and tested the work; the agent wrote much of the code. AI makes it fast to build something that looks finished, so my job is deciding what would prove it wrong.</p>
+        <p class="links"><a class="textlink" href="mailto:yusuf.aslam2006@gmail.com?subject=Trading%20bot%20code">Code available on request</a><a href="/placement-tracker/">Next: the Placement Tracker case study</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="h-contact">
+    <div class="wrap grid">
+      <h2 class="h2" id="h-contact">Looking for a placement student for 2027/28? Let's talk.</h2>
+      <p class="mail"><a href="mailto:yusuf.aslam2006@gmail.com">yusuf.aslam2006@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Footer: the same on every page -->
+<footer class="foot"><div class="wrap">© 2026 Yusuf Aslam. Hand-built in HTML, CSS and JavaScript.</div></footer>
+</body>
+</html>
