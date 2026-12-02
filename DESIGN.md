@@ -2,7 +2,7 @@
 
 Agreed with Yusuf on 2026-12-02 in an interview. Product facts and the evidence bank live in [PRODUCT.md](PRODUCT.md); this file holds the design brief. The visual tokens (palette, type, spacing) are added at the end once a direction is approved.
 
-Status: **brief approved; visual direction "Cutaway" with scroll motion approved by Yusuf on 2026-12-02.** The approved mockup is `.impeccable/mocks/directions/cutaway/` (index.html, tile.html, style.css); the build must match it. Tokens are in §14, motion in §15.
+Status: **brief approved; visual direction "Cutaway" with scroll motion approved by Yusuf on 2026-12-02; built on branch `redesign-2026` (§16).** The approved mockup is `.impeccable/mocks/directions/cutaway/` (index.html, tile.html, style.css); the build must match it. Tokens are in §14, motion in §15.
 
 ## 1. Intent
 
@@ -166,3 +166,14 @@ One grammar: everything draws like a plotter, left to right (top to bottom on ph
 **Reduced motion / no JavaScript:** every drawing shows its finished state, the pipeline is not pinned, no dots, counters show final values.
 
 Implementation note from the mockup: target animated SVG lines by class, not by the `pathLength` attribute selector (Chrome fails to restyle `[pathLength]` selectors when an ancestor class changes).
+
+## 16. Build notes (what the build changed or settled, 2026-12-02)
+
+- **No font preload.** Measured with a throttled real load (DevTools "Slow 4G" preset, 4x CPU, 5 runs): median LCP 2,272 ms with the Schibsted preload, 1,764 ms without (the old site: 2,784 ms). The preload competed with the stylesheet for bandwidth. Cost: a brief fallback-font flash on slow first visits (CLS 0.0003).
+- **When the pipeline pins.** Wider than 760px (760 itself is the phone layout) and at least 720px tall, decided on load and on real resizes only; browser toolbars growing or shrinking during scroll don't re-decide it.
+- **Reveals** fire when 35% of a block is visible, or when a tall block fills 35% of the viewport (short or zoomed screens).
+- **Fig. 2 on phones.** The chart's labels are too small to read at phone width, so the caption states the three returns in words there. Without JavaScript the caption always does.
+- **Trading-bot dashboard image** (`assets/img/bot-dashboard.webp`): captured from the local read-only dashboard, balances and run times blurred, independently checked ("nothing readable") and approved by Yusuf. It takes the place of the mockup's placeholder.
+- **Small departures from the mockup:** balanced heading wraps and no one-word last lines (`text-wrap`), 44px-tall repo rows, case-study text at 58ch, theme toggle labelled "Dark theme" with a pressed state.
+- **Case-study pages** have no separate mockup; they inherit this world (prose column, "+" lists, fact tiles, the contact close).
+
