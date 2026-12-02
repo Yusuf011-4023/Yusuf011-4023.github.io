@@ -1,29 +1,19 @@
 // Fig. 2: the trading bot's returns drawn to scale (x0 190, 7.6 units per percentage point).
-const NS = "http://www.w3.org/2000/svg";
-const motion = document.documentElement.classList.contains("motion");
+// The same three numbers are written in the Fig. 2 caption of index.html and trading-bot/index.html.
+import { el, arrow } from "./lib/svg.js";
 
-export const RETURNS = [
+const motion = document.documentElement.classList.contains("motion");
+const [SPY, MINE, NEWS] = [
   { label: "Buy-and-hold SPY", value: 64.9, kind: "bench" },
   { label: "My breakout strategy", value: 25.1, kind: "mine" },
   { label: "With news sentiment", value: 28.4, kind: "ghost", note: "didn't hold up, left off" },
 ];
-
-function el(tag, attrs, text) {
-  const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (text != null) e.textContent = text;
-  return e;
-}
-function arrow(x, y, dir) {
-  const s = 7, w = 3;
-  const d = { l: `M${x} ${y}l${s} ${-w}v${w * 2}z`, r: `M${x} ${y}l${-s} ${-w}v${w * 2}z` }[dir];
-  return el("path", { d, class: "d-red-fill" });
-}
+const RETURNS = [SPY, MINE, NEWS];
 
 for (const svg of document.querySelectorAll("svg[data-bars]")) {
   svg.setAttribute("viewBox", "0 0 760 250");
   const g = el("g", {});
-  svg.append(el("title", {}, "Bar chart: buy-and-hold SPY +64.9%, my breakout strategy +25.1%, with news sentiment +28.4% (left off)"), g);
+  svg.append(el("title", {}, `Bar chart: ${RETURNS.map((r) => `${r.label} +${r.value}%`).join(", ")}; news sentiment is left off`), g);
   const x0 = 190, k = 7.6;
   for (let t = 0; t <= 70; t += 10) {
     const x = x0 + t * k;
@@ -44,10 +34,11 @@ for (const svg of document.querySelectorAll("svg[data-bars]")) {
     if (r.note) v.append(document.createTextNode(`, ${r.note}`));
     g.append(v);
   });
-  const a = x0 + 25.1 * k, b = x0 + 64.9 * k, y = 76;
+  // The gap between my strategy and buy-and-hold, dimensioned like a drawing.
+  const a = x0 + MINE.value * k, b = x0 + SPY.value * k, y = 76;
   const dim = el("g", { class: "dim" });
   dim.append(el("path", { class: "d-red draw-line", d: `M${a} 98V${y - 6}M${b} 52V${y + 6}M${a} ${y}H${b}`, pathLength: 1 }));
   dim.append(arrow(a, y, "l"), arrow(b, y, "r"));
-  dim.append(el("text", { class: "d-label-red", x: (a + b) / 2, y: y - 7, "text-anchor": "middle" }, "39.8 points behind"));
+  dim.append(el("text", { class: "d-label-red", x: (a + b) / 2, y: y - 7, "text-anchor": "middle" }, `${(SPY.value - MINE.value).toFixed(1)} points behind`));
   g.append(dim);
 }

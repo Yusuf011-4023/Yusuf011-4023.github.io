@@ -1,5 +1,4 @@
-// Count-up helpers for the returns graph.
-export const easeOut = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+// Formats the returns graph's count-up: a share f (0..1) of the final value, with its sign.
 export const formatPct = (value, f) => {
   const v = (value * f).toFixed(1);
   return v.startsWith("-") ? `${v}%` : `+${v}%`;

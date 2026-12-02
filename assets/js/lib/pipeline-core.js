@@ -1,11 +1,10 @@
 // The maths behind Fig. 1: illustrative dots stream through the Placement Tracker's five stages.
 // Pure functions only (no DOM), so Node's test runner can check them.
 
+import { clamp, lerp, easeOut as ease } from "./math.js";
+
 export const STAGES = ["Gmail", "Pre-filter", "Claude", "Rules", "SQLite"];
 
-const clamp = (v) => Math.max(0, Math.min(1, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-const ease = (t) => 1 - Math.pow(1 - t, 3);
 
 // 84 dots: 0-29 reach the database and merge into the 13 records, 30-67 are dropped by the
 // pre-filter (stage 1), 68-83 by Claude (stage 2). Park-Miller generator so every visit looks the same.
@@ -49,16 +48,17 @@ export function dotState(dot, p, geo) {
   return { main, cross, opacity, arrived, stage };
 }
 
-// Which stages the dots have reached and which of the 13 records are filled.
+// Every dot's state, which stages the dots have reached, and which of the 13 records are filled.
 export function frameState(dots, p, geo) {
   const lit = new Array(13).fill(false);
   let reached = -1;
-  for (const d of dots) {
+  const states = dots.map((d) => {
     const st = dotState(d, p, geo);
     reached = Math.max(reached, st.stage);
     if (st.arrived) lit[d.rec] = true;
-  }
-  return { reached, lit, allLit: lit.every(Boolean) };
+    return st;
+  });
+  return { states, reached, lit, allLit: lit.every(Boolean) };
 }
 
 // How far the visitor has scrolled through the stage: 0 when it rises into view, 1 when it unpins.
@@ -69,8 +69,9 @@ export function scrollProgress({ scrollY, top, height, stageHeight, stickTop, vi
   return clamp((scrollY - start) / Math.max(1, end - start));
 }
 
-// Pin only where the whole stage fits: wide enough for the desktop drawing and tall enough to hold it.
-export const shouldPin = (width, height) => width >= 760 && height >= 720;
+// Pin only where the whole stage fits: the desktop layout (wider than the CSS phone breakpoint,
+// max-width: 760px) and tall enough to hold it.
+export const shouldPin = (width, height) => width > 760 && height >= 720;
 
 // Browser toolbars growing or shrinking during scroll change the height by up to ~100px.
 // Re-deciding the pin then would make the page jump, so only a real resize re-decides it.

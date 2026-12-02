@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatPct, easeOut } from "../assets/js/lib/count.js";
+import { formatPct } from "../assets/js/lib/count.js";
+import { easeOut } from "../assets/js/lib/math.js";
 
 test("formats a share of the final value as a signed percentage", () => {
   assert.equal(formatPct(25.1, 1), "+25.1%");

@@ -1,6 +1,6 @@
 // Runs before first paint (classic script in <head>): applies the theme so there is no flash,
 // and turns motion on only when the visitor has not asked for reduced motion.
-// Keep the theme rule in step with assets/js/lib/theme.js.
+// tests/theme.test.mjs runs this file against a fake page.
 (function () {
   var root = document.documentElement, stored = null;
   try { stored = localStorage.getItem("theme"); } catch (e) { /* storage blocked: follow the system */ }

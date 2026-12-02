@@ -73,7 +73,8 @@ test("pins only on wide, tall-enough viewports", () => {
   assert.equal(shouldPin(1440, 900), true);
   assert.equal(shouldPin(1366, 650), false);
   assert.equal(shouldPin(390, 844), false);
-  assert.equal(shouldPin(760, 720), true);
+  assert.equal(shouldPin(760, 720), false); // 760 is still the phone layout in CSS (max-width: 760px)
+  assert.equal(shouldPin(761, 720), true);
 });
 
 import { pinNeedsRecheck } from "../assets/js/lib/pipeline-core.js";
@@ -82,4 +83,11 @@ test("toolbar-sized height changes don't re-decide pinning", () => {
   assert.equal(pinNeedsRecheck({ width: 1024, height: 710 }, { width: 1024, height: 760 }), false);
   assert.equal(pinNeedsRecheck({ width: 1024, height: 710 }, { width: 1280, height: 710 }), true);
   assert.equal(pinNeedsRecheck({ width: 1440, height: 900 }, { width: 1440, height: 650 }), true);
+});
+
+test("frameState hands back each dot's state, matching dotState", () => {
+  const dots = makeDots();
+  const f = frameState(dots, 0.6, GEO);
+  assert.equal(f.states.length, 84);
+  assert.deepEqual(f.states[40], dotState(dots[40], 0.6, GEO));
 });

@@ -9,7 +9,7 @@ export const CONFIG = {
     "LogisticsShippinhRates": "Logistics shipping rates",
   },
   cacheMinutes: 15,
-  apiUrl: "https://api.github.com/users/Yusuf011-4023/repos?per_page=100&sort=pushed",
+  get apiUrl() { return `https://api.github.com/users/${this.githubUsername}/repos?per_page=100&sort=pushed`; },
   // Committed copy used when GitHub is down or rate-limited. Refresh it when repos change (see README).
   snapshotUrl: "/assets/data/repos-fallback.json",
 };
