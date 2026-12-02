@@ -1,0 +1,7 @@
+exclude:
+  - README.md
+  - DESIGN.md
+  - PRODUCT.md
+  - docs
+  - tests
+  - tools
