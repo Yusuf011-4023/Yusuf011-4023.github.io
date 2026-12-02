@@ -212,6 +212,21 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 .motion .out-label:not(.on) { opacity: 0.25; }
 .bar--mine { fill: var(--accent); }
 
+/* ---------- Case-study pages ---------- */
+.case-head { padding-block: var(--s-12) var(--s-8); }
+.case-head h1 { grid-column: 1 / span 10; margin: 0; font-size: clamp(2.5rem, 6vw, var(--t-5)); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.case-head .lead { grid-column: 1 / span 8; margin: var(--s-3) 0 0; font-size: var(--t-1); line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
+.case-head .stack { grid-column: 1 / -1; margin: var(--s-2) 0 0; color: var(--ink-2); font-size: var(--t-sm); }
+.case-head .actions { margin-top: var(--s-4); }
+main > section:not(.close):has(.prose) { padding-block: var(--s-8); }
+.prose { grid-column: 1 / span 8; }
+.prose p { margin: var(--s-2) 0 0; max-width: 65ch; }
+.plus { margin: var(--s-2) 0 0; padding: 0; list-style: none; max-width: 65ch; }
+.plus li { position: relative; padding-left: 24px; margin-top: var(--s-1); }
+.plus li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); color: var(--accent); }
+.prose .links { margin-top: var(--s-4); }
+.fig--case { margin-top: var(--s-4); }
+
 /* ---------- Reveals: everything draws like a plotter, left to right (DESIGN.md §15) ----------
    Animated lines are targeted by class, never by a [pathLength] selector (Chrome won't restyle those). */
 html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
@@ -243,7 +258,10 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .nav a { display: none; }
   .nav a.keep { display: inline-block; }
   .hero { padding-block: var(--s-4) var(--s-6); }
-  .hero h1, .hero .lead, .intro, .bars, .placeholder, .agent, .repos, .close .h2 { grid-column: 1 / -1; }
+  .hero h1, .hero .lead, .intro, .bars, .placeholder, .agent, .repos, .close .h2, .case-head h1, .case-head .lead, .prose { grid-column: 1 / -1; }
+  .case-head { padding-block: var(--s-6) var(--s-6); }
+  .case-head h1 { font-size: 2.45rem; line-height: 1.06; }
+  .case-head .lead { font-size: 1.0625rem; }
   .hero h1 { font-size: 2.45rem; line-height: 1.06; }
   .hero .lead { font-size: 1.0625rem; margin-top: var(--s-2); }
   .readout { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: var(--s-2); font: 500 0.8125rem var(--mono); color: var(--accent); }

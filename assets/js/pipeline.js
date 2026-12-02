@@ -3,7 +3,9 @@
 import { STAGES, makeDots, dotState, frameState, scrollProgress, shouldPin } from "./lib/pipeline-core.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const motion = document.documentElement.classList.contains("motion");
+// data-final on #scrolly (the case study) shows the finished drawing with no dots and no pinning.
+const scrollyEl = document.getElementById("scrolly");
+const motion = document.documentElement.classList.contains("motion") && !scrollyEl?.hasAttribute("data-final");
 
 function el(tag, attrs, text) {
   const e = document.createElementNS(NS, tag);
