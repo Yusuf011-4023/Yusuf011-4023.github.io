@@ -38,15 +38,6 @@
         "reason": "Claude triage: static scan without CSS; sections have 64-96px padding-top (site.css 'section { padding-block }'), text is not flush to the border-top divider"
       },
       {
-        "rule": "tight-leading",
-        "value": "*",
-        "files": [
-          "C:/Users/yusuf/Obsidian Vault/MyVault/Areas/Placements/CV/src/CV - Web (2026-12-02).html"
-        ],
-        "createdAt": "2026-12-02T22:42:30.043Z",
-        "reason": "Claude triage: print CV copied verbatim from the Instil version; 1.2 leading keeps it to one A4 page; not site UI"
-      },
-      {
         "rule": "side-tab",
         "value": "*",
         "files": [
