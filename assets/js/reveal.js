@@ -1,6 +1,7 @@
 // Reveal on scroll: each [data-reveal] block gets .in once when 35% of it is in view
 // (bars grow, lines draw from the left) and its numbers count up.
-import { easeOut, formatPct } from "./lib/count.js";
+import { formatPct } from "./lib/count.js";
+import { easeOut } from "./lib/math.js";
 import { shouldReveal } from "./lib/reveal-core.js";
 
 const motion = document.documentElement.classList.contains("motion");

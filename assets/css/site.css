@@ -1,5 +1,6 @@
 /* Yusuf Aslam's portfolio: the "Cutaway" look (DESIGN.md §14).
-   Change the whole site's colours in the two token blocks below. */
+   Change the whole site's colours in the token blocks below. The dark values appear twice
+   (the toggle's choice, then the system setting for visitors without JavaScript): keep them in step. */
 
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); }
 @font-face { font-family: "Martian Mono"; font-weight: 100 800; font-display: swap; src: url("/assets/fonts/martian-mono-latin.woff2") format("woff2"); }
@@ -48,7 +49,6 @@ p, li, figcaption { text-wrap: pretty; }
 .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: var(--gutter); top: 8px; z-index: 10; padding: 12px 16px; background: var(--ink); color: var(--ground); border-radius: var(--r); font-weight: 600; transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
 
@@ -81,8 +81,8 @@ html:not(.js) .toggle { display: none; }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 300ms ease-out;
   background: radial-gradient(520px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--line) 14%, transparent), transparent 70%); }
 .hero.is-lit::before { opacity: 1; }
-.hero h1 { grid-column: 1 / span 10; margin: 0; font-size: clamp(2.5rem, 6vw, var(--t-5)); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
-.hero .lead { grid-column: 1 / span 7; margin: var(--s-3) 0 0; font-size: var(--t-1); line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
+.hero h1, .case-head h1 { grid-column: 1 / span 10; margin: 0; font-size: clamp(2.5rem, 6vw, var(--t-5)); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.hero .lead, .case-head .lead { grid-column: 1 / span 7; margin: var(--s-3) 0 0; font-size: var(--t-1); line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
 .hero .actions { grid-column: 1 / -1; margin-top: var(--s-4); }
 .readout { grid-column: 1 / -1; display: none; }
 
@@ -137,7 +137,6 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 .bars svg { width: 100%; height: auto; display: block; overflow: visible; aspect-ratio: 760 / 250; }
 /* The returns are written in the caption too; once the chart is drawn they stay for screen readers only. */
 .bars svg:not(:empty) ~ .figcap .fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.placeholder { grid-column: 9 / span 4; margin: var(--s-6) 0 0; border: 1.5px dashed var(--line); border-radius: var(--r); min-height: 220px; display: grid; place-items: center; padding: var(--s-3); text-align: center; color: var(--ink-2); font-size: var(--t-sm); }
 .dash { grid-column: 9 / span 4; margin: var(--s-6) 0 0; align-self: start; }
 .dash img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: var(--r); }
 .rules { grid-column: 1 / -1; margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1) var(--s-3); font-size: var(--t-sm); color: var(--ink-2); }
@@ -195,12 +194,11 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 .flow li.gate { border-color: var(--accent); }
 .flow li.gate b { color: var(--accent); }
 
-/* ---------- Pipeline stage (pinned in Task 3) ---------- */
+/* ---------- Pipeline stage ---------- */
 .scrolly { position: relative; }
 /* Pinned on viewports at least 760 wide and 720 tall (set by pipeline.js); elsewhere it plays as it scrolls past. */
 .scrolly.pinned { height: 230vh; }
 .scrolly.pinned .stage { position: sticky; top: max(72px, calc(50vh - 250px)); }
-.hero .stage .fig { margin-top: var(--s-6); }
 .key li { color: var(--ink-2); transition: color 250ms ease-out; }
 .key li .num { transition: color 250ms ease-out; }
 .motion .key li:not(.on) .num { color: var(--ink-2); }
@@ -217,8 +215,7 @@ section { padding-block: var(--s-12); border-top: 1px solid var(--hair); }
 
 /* ---------- Case-study pages ---------- */
 .case-head { padding-block: var(--s-12) var(--s-8); }
-.case-head h1 { grid-column: 1 / span 10; margin: 0; font-size: clamp(2.5rem, 6vw, var(--t-5)); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
-.case-head .lead { grid-column: 1 / span 8; margin: var(--s-3) 0 0; font-size: var(--t-1); line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
+.case-head .lead { grid-column: 1 / span 8; }
 .case-head .stack { grid-column: 1 / -1; margin: var(--s-2) 0 0; color: var(--ink-2); font-size: var(--t-sm); }
 .case-head .actions { margin-top: var(--s-4); }
 main > section:not(.close):has(.prose) { padding-block: var(--s-8); }
@@ -261,12 +258,10 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .nav a { display: none; }
   .nav a.keep { display: inline-block; }
   .hero { padding-block: var(--s-4) var(--s-6); }
-  .hero h1, .hero .lead, .intro, .bars, .placeholder, .dash, .agent, .repos, .close .h2, .case-head h1, .case-head .lead, .prose { grid-column: 1 / -1; }
+  .hero h1, .hero .lead, .intro, .bars, .dash, .agent, .repos, .close .h2, .case-head h1, .case-head .lead, .prose { grid-column: 1 / -1; }
   .case-head { padding-block: var(--s-6) var(--s-6); }
-  .case-head h1 { font-size: 2.45rem; line-height: 1.06; }
-  .case-head .lead { font-size: 1.0625rem; }
-  .hero h1 { font-size: 2.45rem; line-height: 1.06; }
-  .hero .lead { font-size: 1.0625rem; margin-top: var(--s-2); }
+  .hero h1, .case-head h1 { font-size: 2.45rem; line-height: 1.06; }
+  .hero .lead, .case-head .lead { font-size: 1.0625rem; margin-top: var(--s-2); }
   .readout { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: var(--s-2); font: 500 0.8125rem var(--mono); color: var(--accent); }
   .readout i { height: 0; border-top: 1.4px solid var(--accent); position: relative; }
   .readout i::before, .readout i::after { content: ""; position: absolute; top: -5px; width: 0; height: 8px; border-left: 1.4px solid var(--accent); }

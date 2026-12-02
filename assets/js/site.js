@@ -1,18 +1,13 @@
 // Theme toggle and the hero's cursor spotlight.
-import { resolveTheme, nextTheme, STORAGE_KEY } from "./lib/theme.js";
+import { nextTheme, STORAGE_KEY } from "./lib/theme.js";
 
 const root = document.documentElement;
-
-function readStored() {
-  try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
-}
 
 for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
   const sync = () => {
     const dark = root.dataset.theme === "dark";
     btn.setAttribute("aria-pressed", String(dark));
   };
-  root.dataset.theme ||= resolveTheme(readStored(), matchMedia("(prefers-color-scheme: dark)").matches);
   sync();
   btn.addEventListener("click", () => {
     root.dataset.theme = nextTheme(root.dataset.theme);

@@ -1,23 +1,14 @@
 // Fig. 1: the Placement Tracker drawn as a cutaway of its pipeline, wide for desktop and tall for phones.
 // While the visitor scrolls, illustrative dots run through the five stages into 13 records.
-import { STAGES, makeDots, dotState, frameState, scrollProgress, shouldPin, pinNeedsRecheck } from "./lib/pipeline-core.js";
+import { STAGES, makeDots, frameState, scrollProgress, shouldPin, pinNeedsRecheck } from "./lib/pipeline-core.js";
+import { el, arrow } from "./lib/svg.js";
 
-const NS = "http://www.w3.org/2000/svg";
 // data-final on #scrolly (the case study) shows the finished drawing with no dots and no pinning.
-const scrollyEl = document.getElementById("scrolly");
-const motion = document.documentElement.classList.contains("motion") && !scrollyEl?.hasAttribute("data-final");
+const scrolly = document.getElementById("scrolly");
+const motion = document.documentElement.classList.contains("motion") && !scrolly?.hasAttribute("data-final");
+// Lines between the stages: fewer emails survive each one.
+const LANES = [9, 6, 4, 2];
 
-function el(tag, attrs, text) {
-  const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (text != null) e.textContent = text;
-  return e;
-}
-function arrow(x, y, dir) {
-  const s = 7, w = 3;
-  const d = { l: `M${x} ${y}l${s} ${-w}v${w * 2}z`, r: `M${x} ${y}l${-s} ${-w}v${w * 2}z`, u: `M${x} ${y}l${-w} ${s}h${w * 2}z`, d: `M${x} ${y}l${-w} ${-s}h${w * 2}z` }[dir];
-  return el("path", { d, class: "d-red-fill" });
-}
 // An oblique 3D block: top face, side face, front.
 function box(g, x, y, w, h, dx, dy) {
   g.append(el("path", { class: "d-top", d: `M${x} ${y}l${dx} ${dy}h${w}l${-dx} ${-dy}z` }));
@@ -44,7 +35,6 @@ function drawWide(svg, g, calls, outs) {
     const y = 128 + i * 6;
     g.append(el("path", { class: "d-line", d: `M20 ${y}C70 ${y} 80 ${top + bh / 2 - 10 + i} ${x0} ${top + bh / 2 - 10 + i}` }));
   }
-  const lanes = [9, 6, 4, 2];
   STAGES.forEach((name, i) => {
     const x = x0 + i * step;
     box(g, x, top, bw, bh, dx, dy);
@@ -52,8 +42,8 @@ function drawWide(svg, g, calls, outs) {
     const cx = x + bw / 2 + 8, cy = top - 46;
     g.append(el("path", { class: "d-line", d: `M${cx} ${cy + 11}L${cx} ${top - 7}` }));
     calls.push(callout(g, cx, cy, i + 1));
-    if (i < lanes.length) {
-      const n = lanes[i];
+    if (i < LANES.length) {
+      const n = LANES[i];
       for (let k = 0; k < n; k++) {
         const y = top + bh / 2 + (k - (n - 1) / 2) * 5;
         g.append(el("path", { class: "d-line", d: `M${x + bw} ${y}H${x + step}` }));
@@ -91,8 +81,8 @@ function drawTall(svg, g, calls, outs) {
     g.append(el("text", { class: "d-label-sm", x: x - 10, y: y + bh / 2 + 4, "text-anchor": "end" }, name));
     g.append(el("path", { class: "d-line", d: `M${x + bw + 14} ${y + 12}H${x + bw + 34}` }));
     calls.push(callout(g, x + bw + 46, y + 12, i + 1));
-    if (i < 4) {
-      const n = [9, 6, 4, 2][i];
+    if (i < LANES.length) {
+      const n = LANES[i];
       for (let k = 0; k < n; k++) {
         const lx = x + bw / 2 + (k - (n - 1) / 2) * 6;
         g.append(el("path", { class: "d-line", d: `M${lx} ${y + bh}V${y + 104 - 12}` }));
@@ -119,54 +109,55 @@ function build(svg, tall) {
 }
 
 function render(D, p) {
-  for (const d of D.dots) {
-    const s = dotState(d, p, D.geo);
-    const [x, y] = D.axis === "x" ? [s.main, s.cross] : [s.cross, s.main];
-    d.node.setAttribute("cx", x.toFixed(1));
-    d.node.setAttribute("cy", y.toFixed(1));
-    d.node.style.setProperty("opacity", s.opacity.toFixed(2));
-  }
   // Without motion there are no dots: show the finished state.
-  const f = motion ? frameState(D.dots, p, D.geo) : { reached: 4, lit: new Array(13).fill(true), allLit: true };
+  const f = motion ? frameState(D.dots, p, D.geo) : { states: [], reached: 4, lit: new Array(13).fill(true), allLit: true };
+  f.states.forEach((s, i) => {
+    const [x, y] = D.axis === "x" ? [s.main, s.cross] : [s.cross, s.main];
+    const node = D.dots[i].node;
+    node.setAttribute("cx", x.toFixed(1));
+    node.setAttribute("cy", y.toFixed(1));
+    node.style.setProperty("opacity", s.opacity.toFixed(2));
+  });
   D.calls.forEach((c, i) => c.classList.toggle("on", i <= f.reached));
   D.geo.outs.forEach((o, i) => o.el.classList.toggle("on", f.lit[i]));
   D.outLabel.classList.toggle("on", f.allLit);
   return f.reached;
 }
 
-const scrolly = document.getElementById("scrolly");
 const wide = document.getElementById("pipe-wide"), tall = document.getElementById("pipe-tall");
 if (scrolly && wide && tall) {
   const stage = scrolly.querySelector(".stage");
   const keyItems = [...document.querySelectorAll("#key li")];
   const drawings = [build(wide, false), build(tall, true)];
 
-  const progress = () => {
+  // Layout is measured once per resize (and when the page reflows), never per scroll frame.
+  let size = null, box = null, shown = [], lastP = -1;
+  const measure = () => {
     const r = scrolly.getBoundingClientRect();
-    return scrollProgress({
-      scrollY, top: r.top, height: r.height, stageHeight: stage.offsetHeight,
-      stickTop: parseFloat(getComputedStyle(stage).top) || 0, viewport: innerHeight,
-    });
+    box = { top: r.top + scrollY, height: r.height, stageHeight: stage.offsetHeight, stickTop: parseFloat(getComputedStyle(stage).top) || 0 };
+    shown = drawings.filter((D) => D.svg.getBoundingClientRect().width > 0);
+    lastP = -1;
   };
   const frame = () => {
-    const p = motion ? progress() : 1;
+    const p = motion ? scrollProgress({ scrollY, top: box.top - scrollY, height: box.height, stageHeight: box.stageHeight, stickTop: box.stickTop, viewport: innerHeight }) : 1;
+    if (p === lastP) return;
+    lastP = p;
     let reached = -1;
-    // Only the drawing on show is updated.
-    for (const D of drawings) if (D.svg.getBoundingClientRect().width) reached = Math.max(reached, render(D, p));
+    for (const D of shown) reached = Math.max(reached, render(D, p));
     keyItems.forEach((li, i) => li.classList.toggle("on", i <= reached));
   };
-  let size = null;
   const layout = () => {
     const next = { width: innerWidth, height: innerHeight };
     if (!size || pinNeedsRecheck(size, next)) {
       size = next;
       scrolly.classList.toggle("pinned", motion && shouldPin(next.width, next.height));
     }
+    measure();
     frame();
   };
 
-  let queued = false;
   if (motion) {
+    let queued = false;
     addEventListener("scroll", () => {
       if (queued) return;
       queued = true;
@@ -174,5 +165,7 @@ if (scrolly && wide && tall) {
     }, { passive: true });
   }
   addEventListener("resize", layout);
+  // Fonts or images arriving can move the figure; re-measure when the page's height changes.
+  new ResizeObserver(() => { measure(); frame(); }).observe(document.body);
   layout();
 }
