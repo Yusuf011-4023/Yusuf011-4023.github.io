@@ -2,418 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<!-- Security: only allow scripts from this site, data from the GitHub API, and
-     fonts from Google Fonts. Blocks injected scripts even if something slipped in. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
-<title>Yusuf Aslam · Computer Science Student</title>
-<meta name="description" content="Yusuf Aslam, second-year Computer Science student. Every project is loaded live from GitHub and drawn as an engineering part.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><path d='M8 9l5 8v6m11-14l-5 8' stroke='%23FF6A3D' stroke-width='2.4' fill='none'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="scrollcraft.css">
-
-<style>
-  /* =========================================================
-     COLOURS & FONTS: change these to restyle the whole site
-     ========================================================= */
-  :root {
-    --bar-bg:        #000000;   /* header background */
-    --bar-ink:       #ffffff;   /* header text and icons */
-    --sc-canvas:     #111312;   /* page background (fixed, never scrolls) */
-    --sc-surface:    #181b1a;   /* drawing sheets */
-    --sc-ink:        #ece8df;   /* main text and drawing lines */
-    --sc-ink-soft:   #a8a398;   /* secondary text */
-    --sc-accent:     #ff6a3d;   /* "redline" colour: dimensions, links, focus */
-    --sc-accent-ink: #111312;   /* text on the accent colour */
-
-    --sc-font-display: "Archivo", system-ui, sans-serif;
-    --sc-font-text:    "Archivo", system-ui, sans-serif;
-    --sc-font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-
-    --bar-h: 64px;
-    --grid: color-mix(in oklab, var(--sc-ink) 5%, transparent);
-    --grid-major: color-mix(in oklab, var(--sc-ink) 8%, transparent);
-    --sc-shadow-color: 150 10% 3%;
-  }
-
-  [hidden] { display: none !important; }
-
-  /* ---------- Fixed drafting-paper background (never scrolls) ---------- */
-  .ground {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 120px 120px,
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 120px 120px,
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      var(--sc-canvas);
-  }
-  main { position: relative; z-index: 1; }
-
-  /* ---------- Fixed black header ---------- */
-  .bar {
-    position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome);
-    height: var(--bar-h);
-    background: var(--bar-bg); color: var(--bar-ink);
-    border-bottom: 1px solid #1f1f1f;
-  }
-  .bar__in {
-    height: 100%; max-width: var(--sc-maxw); margin-inline: auto;
-    padding-inline: max(16px, var(--sc-gutter));
-    display: flex; align-items: center; justify-content: space-between; gap: var(--sc-4);
-  }
-  .bar__mark { text-decoration: none; display: grid; line-height: 1.15; min-width: 0; }
-  .bar__name { font-family: var(--sc-font-display); font-weight: 650; font-size: 1.12rem; letter-spacing: -0.01em; }
-  .bar__sub {
-    font-family: var(--sc-font-mono); font-size: 0.72rem; color: #b9b9b9;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .bar__nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .bar__btn, .bar__icon {
-    height: 38px; min-width: 38px; padding: 0 12px;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: var(--sc-r-sm); border: 1px solid #333; background: transparent;
-    color: var(--bar-ink); text-decoration: none; cursor: pointer;
-    font-family: var(--sc-font-mono); font-size: 0.78rem; letter-spacing: 0.04em;
-    transition: background-color 150ms var(--sc-ease-out), border-color 150ms var(--sc-ease-out);
-  }
-  .bar__icon { padding: 0; }
-  .bar__btn svg, .bar__icon svg { width: 18px; height: 18px; fill: currentColor; }
-  .bar__btn:active, .bar__icon:active { transform: translateY(1px); }
-  .bar__btn[aria-expanded="true"] { border-color: var(--sc-accent); color: var(--sc-accent); }
-  @media (hover: hover) and (pointer: fine) {
-    .bar__btn:hover, .bar__icon:hover { background: #161616; border-color: #5a5a5a; }
-  }
-  @media (max-width: 420px) {
-    .bar__btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .bar__btn { padding: 0; }
-  }
-
-  /* Index panel: a jump list of every object in the collection */
-  .index {
-    position: absolute; top: calc(var(--bar-h) - 1px); right: max(16px, var(--sc-gutter));
-    width: min(24rem, calc(100vw - 32px)); max-height: calc(100svh - var(--bar-h) - 24px); overflow-y: auto;
-    background: var(--bar-bg); border: 1px solid #2a2a2a; border-top: 0;
-    border-radius: 0 0 var(--sc-r-md) var(--sc-r-md);
-    padding: var(--sc-3) var(--sc-2) var(--sc-2);
-    box-shadow: var(--sc-e3);
-  }
-  .index ol { list-style: none; margin: 0; padding: 0; }
-  .index a {
-    display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; gap: var(--sc-2);
-    padding: 10px var(--sc-3); border-radius: var(--sc-r-sm);
-    text-decoration: none; color: #e8e8e8; overflow-wrap: anywhere;
-    transition: background-color 150ms var(--sc-ease-out);
-  }
-  .index a:hover, .index a:focus-visible { background: #161616; }
-  .index__no { font-family: var(--sc-font-mono); font-size: 0.75rem; color: var(--sc-accent); }
-
-  /* ---------- The collection (drawing sheets stacked down the page) ---------- */
-  .collection { padding: calc(var(--bar-h) + var(--sc-6)) max(16px, var(--sc-gutter)) 0; }
-  .rail {
-    display: flex; flex-direction: column; align-items: center;
-    gap: clamp(3rem, 7vw, 6rem);
-  }
-  .sheet {
-    flex: 0 0 auto;
-    width: min(70rem, 100%);
-    height: min(42rem, calc(100svh - var(--bar-h) - 4rem));
-    min-height: 30rem;
-    position: relative;
-    display: grid; grid-template-columns: minmax(0, 1fr) 19rem;
-    background: var(--sc-surface);
-    border: 1px solid color-mix(in oklab, var(--sc-ink) 30%, transparent);
-    outline: 1px solid color-mix(in oklab, var(--sc-ink) 12%, transparent);
-    outline-offset: 6px;
-    box-shadow: var(--sc-edge), var(--sc-e3);
-    scroll-margin-top: var(--bar-h);
-  }
-  .sheet.is-pinned { border-color: color-mix(in oklab, var(--sc-accent) 70%, transparent); }
-
-  /* Corner registration ticks, like a printed drawing sheet */
-  .sheet::before, .sheet::after {
-    content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
-    border-color: var(--sc-accent); border-style: solid;
-  }
-  .sheet::before { top: -7px; left: -7px; border-width: 1px 0 0 1px; }
-  .sheet::after  { bottom: -7px; right: -7px; border-width: 0 1px 1px 0; }
-
-  .sheet__draw {
-    position: relative; min-width: 0; min-height: 0;
-    padding: clamp(1rem, 2.4vw, 2rem);
-    display: grid; place-items: center;
-    border-right: 1px solid var(--sc-hairline-strong);
-  }
-  .sheet__draw svg { width: 100%; height: 100%; max-width: 44rem; max-height: 100%; overflow: visible; }
-
-  /* Title block: the same label schema on every object */
-  .tb { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-  .tb__no {
-    margin: 0; padding: var(--sc-3) var(--sc-4);
-    font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: 0.06em;
-    color: var(--sc-accent); border-bottom: 1px solid var(--sc-hairline-strong);
-  }
-  .tb__title {
-    margin: 0; padding: var(--sc-4);
-    font-family: var(--sc-font-mono); font-weight: 500; font-size: var(--sc-t-lg);
-    line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere;
-    border-bottom: 1px solid var(--sc-hairline-strong);
-  }
-  .tb__rows { margin: 0; }
-  .tb__rows > div {
-    display: grid; grid-template-columns: 5.6rem 1fr; gap: var(--sc-3);
-    padding: var(--sc-3) var(--sc-4); border-bottom: 1px solid var(--sc-hairline);
-  }
-  .tb__rows dt {
-    font-family: var(--sc-font-mono); font-size: var(--sc-t-xs);
-    letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-ink-soft); padding-top: 2px;
-  }
-  .tb__rows dd { margin: 0; font-size: var(--sc-t-sm); line-height: 1.5; text-wrap: pretty; min-width: 0; }
-  .tb__note {
-    color: var(--sc-ink-soft);
-    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .tb__note.is-empty { font-style: italic; }
-  .tb__links { display: flex; flex-wrap: wrap; gap: var(--sc-2); padding: var(--sc-4); margin: 0; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    min-height: 40px; padding: 0 14px; border-radius: var(--sc-r-sm);
-    font-family: var(--sc-font-text); font-weight: 600; font-size: 0.88rem;
-    text-decoration: none; white-space: nowrap; cursor: pointer;
-    border: 1px solid transparent;
-    transition: background-color 150ms var(--sc-ease-out), border-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out);
-  }
-  .btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-  .btn:active { transform: translateY(1px); }
-  .btn--solid { background: var(--sc-accent); color: var(--sc-accent-ink); }
-  .btn--line { color: var(--sc-ink); border-color: color-mix(in oklab, var(--sc-ink) 35%, transparent); background: transparent; }
-  @media (hover: hover) and (pointer: fine) {
-    .btn--solid:hover { background: #ff8460; }
-    .btn--line:hover { border-color: var(--sc-ink); background: color-mix(in oklab, var(--sc-ink) 6%, transparent); }
-  }
-
-  /* ---------- Object 00: the maker, lettered like a drafting exercise ---------- */
-  .letter { position: relative; width: 100%; align-self: center; }
-  .letter__name {
-    margin: 0;
-    font-family: var(--sc-font-display); font-weight: 600; font-stretch: 82%;
-    font-size: clamp(3.4rem, 11.5vw, 10.5rem); line-height: 1.04; letter-spacing: -0.035em;
-  }
-  .letter__line { display: block; position: relative; }
-  .letter__text { position: relative; z-index: 1; }
-  .letter__line:nth-child(2) .letter__text { color: transparent; -webkit-text-stroke: 1.5px var(--sc-ink); }
-  .guides { position: absolute; inset: 0 -0.5rem; pointer-events: none; z-index: 0; }
-  .guide {
-    position: absolute; left: 0; right: 0; height: 0;
-    border-top: 1px solid color-mix(in oklab, var(--sc-accent) 55%, transparent);
-    transform-origin: 0 50%;
-  }
-  .guide--x { border-top-style: dashed; }
-  .guide span {
-    position: absolute; right: 0; bottom: 4px;
-    font-family: var(--sc-font-mono); font-size: 0.68rem; letter-spacing: 0.06em;
-    color: var(--sc-accent); white-space: nowrap;
-  }
-  .letter__caption {
-    margin: var(--sc-5) 0 0; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs);
-    letter-spacing: 0.06em; color: var(--sc-ink-soft);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .js .guide { transform: scaleX(0); }
-    .js .guide span { opacity: 0; }
-    .is-lettered .guide { animation: rule 1100ms var(--sc-ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
-    .is-lettered .guide span { animation: fade 500ms var(--sc-ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 800ms); }
-  }
-  @keyframes rule { to { transform: scaleX(1); } }
-  @keyframes fade { to { opacity: 1; } }
-
-  /* ---------- The drafted part (one per project) ---------- */
-  .part { font-family: var(--sc-font-mono); }
-  /* Self-drawing lines. No vector-effect here: non-scaling-stroke breaks the
-     pathLength dash maths in Chrome and the lines stop short of complete. */
-  .part .ln { fill: none; stroke-dasharray: 1 1; stroke-linecap: round; }
-  .part .ink { stroke: var(--sc-ink); stroke-width: 1.15; }
-  .part .ink-soft { stroke: color-mix(in oklab, var(--sc-ink) 45%, transparent); stroke-width: 0.85; }
-  .part .red { stroke: var(--sc-accent); stroke-width: 0.85; }
-  .part .centre { fill: none; stroke: color-mix(in oklab, var(--sc-accent) 70%, transparent); stroke-width: 1; stroke-dasharray: 10 4 2 4; vector-effect: non-scaling-stroke; }
-  .part .hole { fill: var(--sc-surface); stroke: var(--sc-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-  .part .arrow { fill: var(--sc-accent); }
-  .part text { font-size: 14px; letter-spacing: 0.02em; fill: var(--sc-ink); }
-  .part .dim-text { fill: var(--sc-accent); }
-
-  /* Loading / problem sheet */
-  .sheet__status {
-    margin: 0; max-width: 34ch; text-align: center; color: var(--sc-ink-soft);
-    font-size: var(--sc-t-sm); text-wrap: balance;
-  }
-  .sheet__status strong { display: block; color: var(--sc-ink); font-size: var(--sc-t-lg); margin-bottom: var(--sc-2); }
-  .sheet--loading .sheet__draw::after {
-    content: ""; position: absolute; inset: 22% 18%;
-    border: 1px dashed color-mix(in oklab, var(--sc-ink) 30%, transparent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .sheet--loading .sheet__draw::after { animation: breathe 1.6s ease-in-out infinite alternate; }
-  }
-  @keyframes breathe { from { opacity: 0.35; } to { opacity: 1; } }
-
-  /* End of the collection: a breath before the close */
-  .rail-end { flex: 0 0 auto; width: min(70rem, 100%); }
-  .rail-end p { margin: 0; }
-  .rail-end__text { margin-top: var(--sc-3) !important; font-size: var(--sc-t-lg); line-height: 1.4; text-wrap: balance; }
-
-  /* ---------- Close: the enquiry plate ---------- */
-  .close {
-    position: relative; min-height: 100svh;
-    display: grid; align-content: center;
-    padding-block: calc(var(--bar-h) + var(--sc-7)) var(--sc-6);
-  }
-  .plate {
-    width: min(100%, 46rem);
-    background: var(--sc-surface);
-    border: 1px solid color-mix(in oklab, var(--sc-ink) 30%, transparent);
-    box-shadow: var(--sc-edge), var(--sc-e2);
-  }
-  .plate .tb__title { font-family: var(--sc-font-display); font-size: var(--sc-t-2xl); font-weight: 600; letter-spacing: -0.03em; }
-  .plate .tb__rows > div { grid-template-columns: 6.4rem 1fr; }
-  .plate dd { font-size: var(--sc-t-base); }
-  .plate dd a { color: var(--sc-accent); font-weight: 600; }
-  .foot {
-    margin-top: var(--sc-8); padding-top: var(--sc-4);
-    border-top: 1px solid var(--sc-hairline);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sc-3);
-    font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
-  }
-  .foot a { color: var(--sc-ink); }
-
-  /* ---------- Phones ---------- */
-  @media (max-width: 860px) {
-    .sheet {
-      height: auto;
-      min-height: min(44rem, calc(100svh - var(--bar-h) - 3rem));
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto;
-      outline-offset: 4px;
-    }
-    .sheet__draw { border-right: 0; border-bottom: 1px solid var(--sc-hairline-strong); padding: 14px; min-height: 14rem; }
-    .tb__title { font-size: var(--sc-t-base); padding: var(--sc-3) var(--sc-4); }
-    .tb__rows > div { padding: 9px var(--sc-4); grid-template-columns: 5rem 1fr; }
-    .tb__note { -webkit-line-clamp: 3; }
-    .tb__links { padding: var(--sc-3) var(--sc-4); }
-    .letter__name { font-size: clamp(3rem, 18vw, 6rem); }
-    .guide--x span { display: none; }
-    .letter__caption { margin-top: var(--sc-3); }
-    .sheet--maker .tb__note { -webkit-line-clamp: 4; }
-  }
-  @media (max-width: 860px) and (max-height: 700px) {
-    .sheet--maker .tb__rows > div:nth-child(2) { display: none; }
-    .letter__caption { display: none; }
-    .letter__name { font-size: clamp(2.6rem, 15vw, 4rem); }
-    .tb__note { -webkit-line-clamp: 2; }
-  }
-
-</style>
+<title>Yusuf Aslam · I build software, then I try to prove it wrong</title>
+<meta name="description" content="Second-year Computer Science student at Aston University looking for a 2027/28 placement. My placement tracker turned about 2,200 emails into 13 tracked applications.">
+<link rel="canonical" href="https://yusuf011-4023.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yusuf011-4023.github.io/">
+<meta property="og:title" content="Yusuf Aslam · I build software, then I try to prove it wrong">
+<meta property="og:description" content="Second-year Computer Science at Aston University, looking for a 2027/28 placement. 2,200 emails in, 13 applications out.">
+<meta property="og:image" content="https://yusuf011-4023.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/motion-flag.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/pipeline.js"></script>
+<script type="module" src="/assets/js/bars.js"></script>
+<script type="module" src="/assets/js/reveal.js"></script>
+<script type="module" src="/assets/js/repos.js"></script>
 </head>
 <body>
-
-<div class="ground" aria-hidden="true"></div>
-<div class="sc-grain" aria-hidden="true"></div>
-
-<!-- ============ FIXED HEADER ============ -->
-<header class="bar">
-  <div class="bar__in">
-    <a class="bar__mark" href="#top">
-      <span class="bar__name">Yusuf Aslam</span>                <!-- EDIT: your name -->
-      <span class="bar__sub">Computer Science Student</span>    <!-- EDIT: your subtitle -->
-    </a>
-    <nav class="bar__nav" aria-label="Site">
-      <button class="bar__btn" type="button" id="index-toggle" aria-expanded="false" aria-controls="index-panel">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.25h12v1.5H2zm0 4h12v1.5H2zm0 4h12v1.5H2z"/></svg>
-        <span class="bar__btn-text">Index</span>
+<a class="skip" href="#top">Skip to content</a>
+<!-- Header: the same on every page (index.html, placement-tracker/, trading-bot/, 404.html) -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Yusuf Aslam</a>
+    <nav class="nav" aria-label="Site">
+      <a href="#work">Work</a>
+      <a href="#how">How I work</a>
+      <a class="keep" href="/cv/Yusuf-Aslam-CV.pdf">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
       </button>
-      <a class="bar__icon" data-link="github" href="https://github.com/Yusuf011-4023" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
-      <a class="bar__icon" data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn" title="Connect on LinkedIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 4.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-      </a>
     </nav>
-  </div>
-  <div class="index" id="index-panel" hidden>
-    <ol id="index-list"></ol>
   </div>
 </header>
 
 <main id="top">
-  <!-- ============ THE COLLECTION ============
-       Object 00 (you) is written here. The projects are added by app.js
-       from the GitHub API, then the scroll engine starts. -->
-  <section class="collection" id="collection" aria-label="Collection">
-    <div>
-      <div class="rail" id="rail">
-
-        <article class="sheet sheet--maker" id="obj-00" aria-labelledby="about-title">
-          <div class="sheet__draw">
-            <div class="letter">
-              <h1 class="letter__name" id="letter-name">
-                <span class="letter__line"><span class="letter__text">Yusuf</span></span>
-                <span class="letter__line"><span class="letter__text">Aslam</span></span>
-              </h1>
-              <p class="letter__caption">Computer Science · drawn in HTML, CSS and JavaScript</p>
-            </div>
-          </div>
-          <div class="tb">
-            <p class="tb__no">No. 00 · The maker</p>
-            <h2 class="tb__title" id="about-title">About me</h2>
-            <dl class="tb__rows">
-              <!-- EDIT: change these lines to describe yourself -->
-              <div><dt>Material</dt><dd>Computer Science, second year</dd></div>
-              <div><dt>Status</dt><dd>Looking for an industrial placement</dd></div>
-              <div><dt>Note</dt><dd class="tb__note">I enjoy turning ideas into working software and learning new tools along the way. Every project here is loaded live from my GitHub and drawn from its real stats.</dd></div>
-            </dl>
-            <p class="tb__links">
-              <a class="btn btn--solid" data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-              <a class="btn btn--line" data-link="github" href="https://github.com/Yusuf011-4023" target="_blank" rel="noopener noreferrer">GitHub profile</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="sheet sheet--loading" id="obj-loading" aria-live="polite">
-          <div class="sheet__draw"><p class="sheet__status"><strong>Drafting projects</strong>Fetching the latest repositories from GitHub.</p></div>
-          <div class="tb"><p class="tb__no">No. 01</p><p class="tb__title">Loading</p></div>
-        </article>
-
+  <div class="hero" data-spotlight>
+    <div class="wrap grid">
+      <h1>I build software, then I try to prove it wrong.</h1>
+      <p class="lead">Second-year Computer Science at Aston University. Looking for a 2027/28 industrial placement in software, defence, finance or AI tools.</p>
+      <p class="readout" aria-hidden="true"><span>2,200 emails in</span><i></i><span>13 applications</span></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
       </div>
+    </div>
+    <!-- Scroll stage: on desktop the figure holds still while the emails run through the pipeline -->
+    <div class="scrolly" id="scrolly">
+      <div class="stage">
+        <div class="wrap">
+          <figure class="fig" aria-labelledby="fig1">
+            <div>
+              <svg class="wide" id="pipe-wide" role="img" aria-labelledby="fig1"></svg>
+              <svg class="tall" id="pipe-tall" role="img" aria-labelledby="fig1"></svg>
+            </div>
+            <ol class="key" id="key">
+              <li><span class="num">1</span><span>Reads Gmail with read-only access. It never sends, deletes or moves mail.</span></li>
+              <li><span class="num">2</span><span>A local pre-filter drops obvious noise before anything reaches the AI.</span></li>
+              <li><span class="num">3</span><span>Claude Haiku picks out application emails and reads company, role and stage.</span></li>
+              <li><span class="num">4</span><span>Stage rules: never move backwards on their own; anything unsure goes to Please check.</span></li>
+              <li><span class="num">5</span><span>One record per application in SQLite, shown on a local-only dashboard.</span></li>
+            </ol>
+            <figcaption class="figcap" id="fig1"><b>Fig. 1</b> Placement Tracker, first real run: about 2,200 emails went in and 13 tracked applications came out. The moving dots are illustrative; each stands for many emails, and several emails can belong to one application.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="h-tracker">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-tracker">Placement Tracker</h2>
+        <p>A Windows app that reads my Gmail, picks out every email about a placement application, and keeps one accurate record per application, so nothing gets buried.</p>
+      </div>
+      <div class="shot">
+        <img class="shot-light" src="/assets/img/tracker-light.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+        <img class="shot-dark" src="/assets/img/tracker-dark.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+      </div>
+      <ul class="facts">
+        <li><strong class="num">40+</strong>test classes, JUnit 5 and Mockito</li>
+        <li><strong>Java 21</strong>Spring Boot, SQLite and Flyway, plain HTML dashboard</li>
+        <li><strong>Read-only</strong>Gmail access, token encrypted with Windows DPAPI</li>
+        <li><strong>Installer</strong>Starts with Windows and runs from the tray</li>
+      </ul>
+      <p class="links"><a class="textlink" href="/placement-tracker/">Read the case study</a><a href="https://github.com/Yusuf011-4023/placement-tracker">View the code on GitHub</a></p>
     </div>
   </section>
 
-  <!-- ============ CLOSE: ENQUIRY PLATE + FOOTER ============ -->
-  <section class="close" id="contact" data-sc-act="flow" aria-labelledby="contact-title">
-    <div class="sc-wrap">
-      <div class="plate" data-sc-reveal="up" data-sc-reveal-at="0.1 0.34">
-        <p class="tb__no" id="plate-no">Enquiries</p>
-        <h2 class="tb__title" id="contact-title">Let's talk.</h2>
-        <dl class="tb__rows">
-          <div><dt>For</dt><dd>Industrial placements, projects and questions</dd></div>
-          <div><dt>Reach me</dt><dd>The quickest way is to <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>. All of my code is on <a data-link="github" href="https://github.com/Yusuf011-4023" target="_blank" rel="noopener noreferrer">GitHub</a>.</dd></div>
-          <div data-link-row="email" hidden><dt>Email</dt><dd><a data-link="email" href="#">Email me</a></dd></div>
-        </dl>
+  <section id="bot" aria-labelledby="h-bot">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-bot">Trading bot</h2>
+        <p>Trades a £200 paper account in US stocks, one decision a day. Before any real money, it had to beat simply holding an index fund. It didn't, and I kept that result.</p>
       </div>
-      <footer class="foot">
-        <span>&copy; <span id="year">2026</span> Yusuf Aslam</span>
-        <span>Projects drawn live from the GitHub API</span>
-      </footer>
+      <figure class="bars" data-reveal aria-labelledby="fig2"><svg id="bars" data-bars role="img" aria-labelledby="fig2"></svg>
+        <figcaption class="figcap" id="fig2"><b>Fig. 2</b> Total return out of sample, January 2021 to May 2025, on a $260 budget.<span class="fallback"> Buy-and-hold SPY +64.9%; my breakout strategy +25.1%; with news sentiment +28.4%, which didn't hold up, so it stays off.</span></figcaption></figure>
+      <figure class="dash"><img src="/assets/img/bot-dashboard.webp" width="1320" height="950" loading="lazy" decoding="async" alt="The bot's read-only dashboard on its paper account: a Paper Trading banner, the risk state with its figures blurred, and a chart of the bot's equity against SPY since 20 November 2026.">
+        <figcaption class="figcap">The bot's own dashboard, paper account. Balances and run times are blurred.</figcaption></figure>
+      <ul class="rules">
+        <li><span class="num">948</span> tests, built in 7 test-first phases</li>
+        <li>Runs by itself every trading day</li>
+        <li>At most 5 positions, about 1% at risk per trade</li>
+        <li>No new trades after a 3% loss in a day</li>
+        <li>Full stop after a 15% fall from the peak</li>
+        <li>Stop-losses rest at the broker</li>
+      </ul>
+      <p class="links"><a class="textlink" href="/trading-bot/">Read the case study</a><a href="#contact">Code available on request</a></p>
+    </div>
+  </section>
+
+  <section id="ai" aria-labelledby="h-ai">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-ai">How I direct an AI agent</h2>
+        <p>My Claude Code set-up never changes anything on its own. Hooks load my notes at the start of every session and save each transcript, and two custom skills (inbox sorting and a weekly review) propose changes, then wait for my yes.</p>
+      </div>
+      <ol class="flow" data-reveal aria-label="How a session runs">
+        <li><b>Session starts</b><span>in Claude Code</span></li>
+        <li><b>Hook loads my notes</b><span>context from my vault</span></li>
+        <li><b>Skill proposes a change</b><span>inbox sorting, weekly review</span></li>
+        <li class="gate"><b>My yes</b><span>no answer, no change</span></li>
+        <li><b>Change made</b><span>transcript saved by a hook</span></li>
+      </ol>
+      <details class="agent" id="agent">
+        <summary class="textlink">How the set-up works</summary>
+        <p>Hooks load context from my notes at the start of each session, so the agent begins with the right background, and save every transcript.</p>
+        <p>Two custom skills do the routine work: one sorts my inbox of quick notes, the other runs a weekly review. Both write out the changes they want to make, then stop and wait for my approval.</p>
+        <p>Nothing is changed without my yes. The set-up isn't public yet; I'll link it here once I publish it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="h-how">
+    <div class="wrap grid">
+      <div class="intro"><h2 class="h2" id="h-how">How I work</h2></div>
+      <ol class="steps">
+        <li><b>Plan</b><span>Agree a written design and a task-by-task plan before any code.</span></li>
+        <li><b>Decide</b><span>Set the rules the software must never break.</span></li>
+        <li><b>Build</b><span>Test-first, with Claude Code writing much of the code while I review it.</span></li>
+        <li><b>Prove it wrong</b><span>Run it on real data against a fair benchmark, and say plainly what didn't work.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="lead" aria-labelledby="h-lead">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2 class="h2" id="h-lead">Leading people</h2>
+        <p>As President of Aston Snow Club I lead the 2026/27 committee and run the club's trips, from race days to a week-long tour abroad. That means budgets, partners, deadlines and other people's safety.</p>
+      </div>
+      <figure class="plan" data-reveal aria-labelledby="fig3">
+        <ol>
+          <li><b>Info pack</b><span>Coach, flights, train and driving compared for members</span></li>
+          <li><b>£150 deposit</b><span>Secures each member's place</span></li>
+          <li><b>22 Jan 2027</b><span>Balance and add-ons due</span></li>
+          <li class="end"><b>3–10 Apr 2027</b><span>Tour to Les Deux Alpes with an external tour operator</span></li>
+        </ol>
+        <figcaption class="figcap" id="fig3"><b>Fig. 3</b> The 2027 tour I'm running, from first info to departure.</figcaption>
+      </figure>
+      <ul class="deeds">
+        <li><strong><span class="num">12</span> members caught up</strong>When lessons fell behind schedule, I arranged a separate SnowDome session on 26 Nov 2026: club minibus, an approved driver, a passenger and emergency list. It ran, and all 12 got their session.</li>
+        <li><strong>Safety and paperwork</strong>I collect the tour operator's insurance, data protection and risk documents, and write the club's event plans and risk assessments.</li>
+        <li><strong>Race team</strong>Entered a mixed team of five in King's dual-slalom race at Stoke, November 2026.</li>
+        <li><strong>Running the club</strong>Club funds, sponsorships and partnerships, and members' questions, often at short notice.</li>
+      </ul>
+      <p class="also">Also: Junior Coach at Sutton Soccer Coaching since September 2021, coaching players aged 4 to 14 every Saturday.</p>
+    </div>
+  </section>
+
+  <section id="code" aria-labelledby="h-code">
+    <div class="wrap grid">
+      <div class="intro"><h2 class="h3" id="h-code">Other code on GitHub</h2></div>
+      <ul class="repos" id="repos">
+        <li><div><a href="https://github.com/Yusuf011-4023/github-final-project">Simple interest calculator</a><br><span>Shell script that calculates simple interest from principal, rate and time</span></div><span class="num">Shell</span></li>
+        <li><div><a href="https://github.com/Yusuf011-4023/LogisticsShippinhRates">Logistics shipping rates</a><br><span>Python calculator that works out shipping cost from package weight and rate per kg</span></div><span class="num">Python</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="h-contact">
+    <div class="wrap grid">
+      <h2 class="h2" id="h-contact">Looking for a placement student for 2027/28? Let's talk.</h2>
+      <p class="mail"><a href="mailto:yusuf.aslam2006@gmail.com">yusuf.aslam2006@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download>Download CV</a>
+      </div>
     </div>
   </section>
 </main>
-
-<script src="scrollcraft.js"></script>
-<script src="app.js"></script>
+<!-- Footer: the same on every page -->
+<footer class="foot"><div class="wrap">© 2026 Yusuf Aslam. Built in plain HTML, CSS and JavaScript.</div></footer>
 </body>
 </html>

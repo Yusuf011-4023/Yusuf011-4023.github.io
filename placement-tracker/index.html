@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Placement Tracker case study · Yusuf Aslam</title>
+<meta name="description" content="How I built a Windows app that reads my Gmail and keeps one record per placement application: about 2,200 emails in, 13 applications out, and what broke on real data.">
+<link rel="canonical" href="https://yusuf011-4023.github.io/placement-tracker/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yusuf011-4023.github.io/placement-tracker/">
+<meta property="og:title" content="Placement Tracker case study · Yusuf Aslam">
+<meta property="og:description" content="About 2,200 emails in, 13 tracked applications out: the decisions, what broke on real data, and what I'd do differently.">
+<meta property="og:image" content="https://yusuf011-4023.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/motion-flag.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/pipeline.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<!-- Header: the same on every page (index.html, placement-tracker/, trading-bot/, 404.html) -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Yusuf Aslam</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#work">Work</a>
+      <a href="/#how">How I work</a>
+      <a class="keep" href="/cv/Yusuf-Aslam-CV.pdf">CV</a>
+      <a href="/#contact">Contact</a>
+      <button class="toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="case-head">
+    <div class="wrap grid">
+      <h1>Placement Tracker</h1>
+      <p class="lead">A Windows app that reads my Gmail, picks out every email about a placement application, and keeps one accurate record per application. Its first real run turned about 2,200 emails into 13 tracked applications.</p>
+      <p class="stack">Java 21 · Spring Boot · SQLite · Claude Haiku · MIT licence</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="https://github.com/Yusuf011-4023/placement-tracker">View the code on GitHub</a>
+        <a class="btn" href="mailto:yusuf.aslam2006@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="problem">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="problem">The problem</h2>
+        <p>Placement applications turn into a stream of emails from companies and recruitment systems: confirmations, online tests, interview invites, rejections. The ones that need action get buried, and a spreadsheet is only as current as the last time I updated it.</p>
+        <p>I wanted one accurate record per application, kept up to date from the emails themselves, on my own PC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="decided">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="decided">What I decided</h2>
+        <p>Before any code, I wrote down the rules the app must never break, so the record can be trusted:</p>
+        <ul class="plus">
+          <li><strong>Read-only Gmail access.</strong> It never sends, deletes or moves mail.</li>
+          <li><strong>A stage never moves backwards on its own.</strong> A late "thanks for applying" can't undo an interview invite.</li>
+          <li><strong>Uncertain items go to a Please check queue</strong> instead of being guessed.</li>
+          <li><strong>Manual edits are never overwritten.</strong> If I correct something, the app keeps my version.</li>
+          <li><strong>Secure by design.</strong> The dashboard only answers my own PC, and the Gmail token is encrypted with Windows DPAPI.</li>
+        </ul>
+        <p>A local pre-filter drops obvious noise first, so only likely application emails reach Claude Haiku, which picks out the company, role and stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="broke">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="broke">What broke on real data</h2>
+        <p>Real email was messier than my test data.</p>
+        <ul class="plus">
+          <li><strong>Gmail rate limits.</strong> The first big sync hit them, so I added throttling, retries and a way to keep a half-finished batch.</li>
+          <li><strong>Company names come in many forms:</strong> "plc" or not, "and" or "&amp;", accented letters, and emails sent by recruitment systems instead of the company. Matching now folds these together, and an ambiguous match goes to Please check.</li>
+          <li><strong>Emails arrive out of order.</strong> An email older than the one behind an application's current stage can never change that stage.</li>
+        </ul>
+        <p>Still open: a couple of duplicate applications and one false "offer" that I'm reviewing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="numbers">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="numbers">The numbers</h2>
+      </div>
+    </div>
+    <div class="scrolly" id="scrolly" data-final>
+      <div class="stage">
+        <div class="wrap">
+          <figure class="fig fig--case" aria-labelledby="fig1">
+            <div>
+              <svg class="wide" id="pipe-wide" role="img" aria-labelledby="fig1"></svg>
+              <svg class="tall" id="pipe-tall" role="img" aria-labelledby="fig1"></svg>
+            </div>
+            <ol class="key" id="key">
+              <li><span class="num">1</span><span>Reads Gmail with read-only access. It never sends, deletes or moves mail.</span></li>
+              <li><span class="num">2</span><span>A local pre-filter drops obvious noise before anything reaches the AI.</span></li>
+              <li><span class="num">3</span><span>Claude Haiku picks out application emails and reads company, role and stage.</span></li>
+              <li><span class="num">4</span><span>Stage rules: never move backwards on their own; anything unsure goes to Please check.</span></li>
+              <li><span class="num">5</span><span>One record per application in SQLite, shown on a local-only dashboard.</span></li>
+            </ol>
+            <figcaption class="figcap" id="fig1"><b>Fig. 1</b> Placement Tracker, first real run: about 2,200 emails from June 2026 onwards went in and 13 tracked applications came out.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="wrap grid">
+      <ul class="facts">
+        <li><strong>About <span class="num">2,200</span></strong>emails read on the first real run</li>
+        <li><strong class="num">13</strong>tracked applications came out</li>
+        <li><strong class="num">40+</strong>test classes, JUnit 5 and Mockito</li>
+        <li><strong>The lesson</strong>Passing tests only prove what you thought to test</li>
+      </ul>
+      <div class="shot">
+        <img class="shot-light" src="/assets/img/tracker-light.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+        <img class="shot-dark" src="/assets/img/tracker-dark.webp" width="1104" height="856" loading="lazy" decoding="async" alt="The Placement Tracker dashboard, shown with made-up sample data: applications by stage, what needs action, and a Please check queue.">
+      </div>
+      <p class="figcap">The dashboard, shown with made-up sample data.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="differently">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="differently">What I'd do differently</h2>
+        <ul class="plus">
+          <li><strong>Collect a small labelled sample of real emails at the start</strong> and measure the app's accuracy against it, instead of relying on test data I wrote myself.</li>
+          <li><strong>Run one month of mail before the whole backlog</strong>, so real-data problems show up on a small batch.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="built">
+    <div class="wrap grid">
+      <div class="prose">
+        <h2 class="h3" id="built">How it was built</h2>
+        <p>Java 21 and Spring Boot, SQLite with Flyway migrations, a plain HTML, CSS and JavaScript dashboard, and Claude Haiku to classify emails. A Windows installer sets it up to start with Windows and run from the tray.</p>
+        <p>I built it with Claude Code: I wrote the design and the plan, made the decisions, and reviewed and tested the work; the agent wrote much of the code.</p>
+        <p class="links"><a class="textlink" href="https://github.com/Yusuf011-4023/placement-tracker">View the code on GitHub</a><a href="/trading-bot/">Next: the trading bot case study</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="h-contact">
+    <div class="wrap grid">
+      <h2 class="h2" id="h-contact">Looking for a placement student for 2027/28? Let's talk.</h2>
+      <p class="mail"><a href="mailto:yusuf.aslam2006@gmail.com">yusuf.aslam2006@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="mailto:yusuf.aslam2006@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yusuf-aslam-77728322a/">LinkedIn</a>
+        <a class="btn" href="/cv/Yusuf-Aslam-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Footer: the same on every page -->
+<footer class="foot"><div class="wrap">© 2026 Yusuf Aslam. Built in plain HTML, CSS and JavaScript.</div></footer>
+</body>
+</html>
