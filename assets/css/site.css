@@ -289,6 +289,7 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .readout i::after { right: 0; }
   .hero .actions { margin-top: var(--s-3); gap: var(--s-1); }
   .hero .actions .btn { flex: 1 1 auto; padding: 0 14px; }
+  .fig { margin-top: var(--s-6); }
   .fig .wide { display: none; }
   .fig .tall { display: block; }
   .facts { grid-template-columns: 1fr 1fr; }
