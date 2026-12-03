@@ -23,7 +23,7 @@ A homepage and two case studies (Placement Tracker, Trading bot) in the "Cutaway
 
 - **Text:** edit the HTML file for that page. Every sentence is plain text in the HTML, in the order it appears on the page. Never use an em dash (the tests reject it), and keep facts to what `PRODUCT.md` allows.
 - **Header and footer:** they are copied into four files (`index.html`, `placement-tracker/index.html`, `trading-bot/index.html`, `404.html`), each marked with a `Header:` / `Footer:` comment. Change all four.
-- **Colours:** the two token blocks at the top of `assets/css/site.css` (light, then dark; the dark values appear twice, once for the toggle and once for visitors without JavaScript). Keep every text colour at 4.5:1 contrast or better.
+- **Colours:** the two token blocks at the top of `assets/css/site.css` (light, then dark; the dark values appear twice, once for the toggle and once for visitors without JavaScript). Keep every text colour at 4.5:1 contrast or better. If you change `--ground`, change the browser's address-bar colour to match: `THEME_COLORS` in `assets/js/lib/theme.js`, the two colours in `assets/js/motion-flag.js`, and the two `theme-color` lines in each page's `<head>` (the tests check they all agree).
 - **Contact links:** search the HTML files for `mailto:` and `linkedin.com` and replace every match.
 - **Hide a repo or rename it in "Other code on GitHub":** edit `CONFIG` in `assets/js/lib/repos-core.js` (`hidden` and `displayNames`).
 - **Refresh the "Other code" snapshot** whenever your public repos change (it is shown if GitHub is down or rate-limited):
@@ -31,10 +31,10 @@ A homepage and two case studies (Placement Tracker, Trading bot) in the "Cutaway
   ```
   gh api "users/Yusuf011-4023/repos?per_page=100" --jq "[.[] | {name, description, language, html_url, fork, pushed_at}]" > assets/data/repos-fallback.json
   ```
-- **The CV:** edit the source in the Obsidian vault (`Areas/Placements/CV/src/CV - Web (2026-12-02).html`, no phone number), then print it to the PDF:
+- **The CV:** edit the source in the Obsidian vault (`Areas/Placements/CV/src/CV - Web (2026-12-02).html`, no phone number), then print it to the PDF. Replace `<repo>` with the full path of this folder and `<vault>` with the full path of the vault:
 
   ```
-  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --no-pdf-header-footer --print-to-pdf="C:\Users\yusuf\portfolio\cv\Yusuf-Aslam-CV.pdf" "C:\Users\yusuf\Obsidian Vault\MyVault\Areas\Placements\CV\src\CV - Web (2026-12-02).html"
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --no-pdf-header-footer --print-to-pdf="<repo>\cv\Yusuf-Aslam-CV.pdf" "<vault>\Areas\Placements\CV\src\CV - Web (2026-12-02).html"
   ```
 
 ## Rules the code keeps

@@ -99,7 +99,8 @@ function drawTall(svg, g, calls, outs) {
 
 function build(svg, tall) {
   const g = el("g", {});
-  svg.append(el("title", {}, "Cutaway drawing of the Placement Tracker pipeline"), g);
+  // Hidden from screen readers (aria-hidden): the key and the caption carry every fact the drawing shows.
+  svg.append(g);
   const calls = [], outs = [];
   const D = (tall ? drawTall : drawWide)(svg, g, calls, outs);
   D.svg = svg;

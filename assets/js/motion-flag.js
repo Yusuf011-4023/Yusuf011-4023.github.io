@@ -6,6 +6,10 @@
   try { stored = localStorage.getItem("theme"); } catch (e) { /* storage blocked: follow the system */ }
   var systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = stored === "light" || stored === "dark" ? stored : systemDark ? "dark" : "light";
+  // Address-bar colour follows the chosen theme (same values as THEME_COLORS in lib/theme.js).
+  var color = root.dataset.theme === "dark" ? "#121417" : "#F5F6F7";
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+  for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
   root.classList.add("js");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("motion");
 })();
