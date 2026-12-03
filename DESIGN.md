@@ -175,5 +175,6 @@ Implementation note from the mockup: target animated SVG lines by class, not by 
 - **Fig. 2 on phones.** The chart's labels are too small to read at phone width, so the caption states the three returns in words there. Without JavaScript the caption always does.
 - **Trading-bot dashboard image** (`assets/img/bot-dashboard.webp`): captured from the local read-only dashboard, balances and run times blurred, independently checked ("nothing readable") and approved by Yusuf. It takes the place of the mockup's placeholder.
 - **Small departures from the mockup:** balanced heading wraps and no one-word last lines (`text-wrap`), 44px-tall repo rows, case-study text at 58ch, theme toggle labelled "Dark theme" with a pressed state.
+- **Decided by Yusuf at review (2026-12-03):** keep the font preload removed; footer reads "Built in plain HTML, CSS and JavaScript." (not "Hand-built", which could read as no AI help); keep the vault-sourced case-study details; the public CV drops the town and names the hospitality jobs only as "Pub restaurant" and "Restaurant, Birmingham area".
 - **Case-study pages** have no separate mockup; they inherit this world (prose column, "+" lists, fact tiles, the contact close).
 
