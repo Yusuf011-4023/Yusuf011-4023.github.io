@@ -147,7 +147,7 @@ Three directions were mocked up (Cutaway, Datasheet, Night drafting; all kept in
 - **Martian Mono** only for measurements, dimension labels and callout numbers.
 - Modular scale 1.333 (perfect fourth) from 16px: caption 12, small 14, body 16, lead 21.3, H3 28.4, H2 50.5, H1 67.3 (`clamp(2.5rem, 6vw, 4.209rem)`; 2.45rem on phones). Body line-height 1.6; headings 1.04–1.2; tracking −0.03em to −0.015em on headings. Measure ≤ 60ch for leads, ≤ 65ch body.
 
-**Space and layout.** 8px scale: 8, 16, 24, 32, 48, 64, 96, 128. 12-column grid, 24px gutters, 1200px max width, side padding `clamp(16px, 4vw, 32px)`. Sections 96px apart (64px on phones). Breakpoint 760px.
+**Space and layout.** 8px scale: 8, 16, 24, 32, 48, 64, 96, 128. 12-column grid, 24px gutters, 1200px max width, side padding `clamp(16px, 4vw, 32px)`. Sections 96px apart (64px on phones). Breakpoint 760px; a second at 1000px for tablets (§16).
 
 **Shape and components.** 4px corners everywhere. Buttons 48px high (44px minimum for every target), 1.5px ink outline, solid red for the primary action; hover inverts to ink. Links: accent, underlined. Focus: 2px accent outline, 3px offset. Text selection: accent with on-accent text. Dividers: 1.5px ink on key rules, 1px hair elsewhere.
 
@@ -177,4 +177,9 @@ Implementation note from the mockup: target animated SVG lines by class, not by 
 - **Small departures from the mockup:** balanced heading wraps and no one-word last lines (`text-wrap`), 44px-tall repo rows, case-study text at 58ch, theme toggle labelled "Dark theme" with a pressed state.
 - **Decided by Yusuf at review (2026-12-03):** keep the font preload removed; footer reads "Built in plain HTML, CSS and JavaScript." (not "Hand-built", which could read as no AI help); keep the vault-sourced case-study details; the public CV drops the town and names the hospitality jobs only as "Pub restaurant" and "Restaurant, Birmingham area".
 - **Case-study pages** have no separate mockup; they inherit this world (prose column, "+" lists, fact tiles, the contact close).
+
+**Follow-up polish (2026-12-03, branch `polish-followups`):**
+- **Second breakpoint at 1000px (tablets, 761–1000px).** The mockup's desktop layout shrank Fig. 1 to 388px wide at 768 (labels about 5px tall) and squeezed the AI flow's five boxes to 100px each (titles wrapping to four lines). From 1000px down, Fig. 1 takes the full width with its key under it, and the flow runs top to bottom as on phones. On tablets only, the key sits in two columns, the flow spans 8 columns (like "How the set-up works"), and the pinned stage sits at `max(16px, 50vh − 340px)` so the taller one-column figure (up to about 680px) still fits on screens 720px tall. Desktop (over 1000px) and phones (760px and under) are unchanged. Pinning still follows the rule above.
+- **Address-bar colour follows the theme toggle.** The `theme-color` metas keep their system-setting defaults for visitors without JavaScript; the head script and the toggle set both to the chosen theme's `--ground` value.
+- **One accessible name per figure.** Each `<figure>` is named by its own figcaption. The drawings inside (Fig. 1, Fig. 2) are `aria-hidden`, because the key, the caption and the caption's returns already say what they show. The dashboard figure is named by its caption too.
 

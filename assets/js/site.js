@@ -1,10 +1,14 @@
 // Theme toggle and the hero's cursor spotlight.
-import { nextTheme, STORAGE_KEY } from "./lib/theme.js";
+import { nextTheme, paintThemeColor, STORAGE_KEY } from "./lib/theme.js";
 
 const root = document.documentElement;
 
 const toggles = [...document.querySelectorAll("[data-theme-toggle]")];
-const sync = () => toggles.forEach((btn) => btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+// Keeps the toggle's pressed state and the address-bar colour in step with the theme.
+const sync = () => {
+  toggles.forEach((btn) => btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  paintThemeColor(document, root.dataset.theme);
+};
 
 for (const btn of toggles) {
   btn.addEventListener("click", () => {
