@@ -265,12 +265,19 @@ html:not(.js) .fig svg, html:not(.js) .bars svg { display: none; }
   .motion .flow:not(.in) li::after { transform: scaleY(0); }
   .flow li:not(:first-child)::before { left: calc(var(--s-4) - 4px); top: -9px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 8px solid var(--ink); border-bottom: 0; }
 }
-/* Tablets only: the key in two columns and a stage centred lower keep the pinned figure (up to ~680px tall)
-   within one screen from 720px tall; the flow lines up with the intro. */
+/* Tablets only (761–1000px). The key in two columns and a stage centred lower keep the pinned figure
+   (up to ~680px tall) within one screen from 720px tall; the flow lines up with "How the set-up works".
+   Reading text takes the full width (its ch limits keep lines short), Fig. 2 grows to its drawn size so its
+   labels stay legible, the dashboard sits under it, and tiles and steps pair up instead of squeezing into four. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); }
   .scrolly.pinned .stage { top: max(var(--s-2), calc(50vh - 340px)); }
   .flow { grid-column: 1 / span 8; }
+  .intro, .hero .lead, .case-head .lead, .prose { grid-column: 1 / -1; }
+  .bars { grid-column: 1 / -1; max-width: 760px; }
+  .dash { grid-column: 1 / -1; max-width: 32rem; }
+  .facts, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { row-gap: var(--s-6); }
 }
 
 /* ---------- Phones and small tablets ---------- */

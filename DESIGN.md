@@ -180,6 +180,13 @@ Implementation note from the mockup: target animated SVG lines by class, not by 
 
 **Follow-up polish (2026-12-03, branch `polish-followups`):**
 - **Second breakpoint at 1000px (tablets, 761–1000px).** The mockup's desktop layout shrank Fig. 1 to 388px wide at 768 (labels about 5px tall) and squeezed the AI flow's five boxes to 100px each (titles wrapping to four lines). From 1000px down, Fig. 1 takes the full width with its key under it, and the flow runs top to bottom as on phones. On tablets only, the key sits in two columns, the flow spans 8 columns (like "How the set-up works"), and the pinned stage sits at `max(16px, 50vh − 340px)` so the taller one-column figure (up to about 680px) still fits on screens 720px tall. Desktop (over 1000px) and phones (760px and under) are unchanged. Pinning still follows the rule above.
+- **The other sections on tablets (2026-12-03, branch `tablet-sections`).** At 768px, Fig. 2 was 453px wide (labels about 7.7px), the dashboard image 215px, and the fact tiles and "How I work" steps sat in 155px columns (up to 8 lines each). Now, from 761px to 1000px:
+  - Intro, lead and case-study text span the full width, capped by their existing 58–60ch limits.
+  - Fig. 2 spans the full width up to its drawn size (760px), so labels are about 11.8–13px.
+  - The dashboard sits under Fig. 2, up to 32rem wide.
+  - Fact tiles and the "How I work" steps sit two by two.
+  - The tour timeline stays horizontal (each milestone title fits on one line) and the "+" rules keep three columns.
+  - Desktop and phones measure the same as before on every page.
 - **Address-bar colour follows the theme toggle.** The `theme-color` metas keep their system-setting defaults for visitors without JavaScript; the head script and the toggle set both to the chosen theme's `--ground` value.
 - **One accessible name per figure.** Each `<figure>` is named by its own figcaption. The drawings inside (Fig. 1, Fig. 2) are `aria-hidden`, because the key, the caption and the caption's returns already say what they show. The dashboard figure is named by its caption too.
 
