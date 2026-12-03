@@ -72,16 +72,57 @@ const KEY_COPY = {
   ],
 };
 
-test("key copy is in the HTML, not generated", () => {
+// The page's <body>, so a phrase that only appears in a <meta> or the <title> doesn't count as on the page.
+export const bodyOf = (html) => (html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i) || [])[1] ?? "";
+
+test("key copy is in the page body, not generated", () => {
   for (const [file, phrases] of Object.entries(KEY_COPY)) {
     const page = pages.find((p) => p.file === file);
     assert.ok(page, `${file} exists`);
-    for (const s of phrases) assert.ok(page.html.includes(s), `${file} contains "${s}"`);
+    const body = bodyOf(page.html);
+    assert.ok(body.length > 0, `${file} has a <body>`);
+    for (const s of phrases) assert.ok(body.includes(s), `${file} body contains "${s}"`);
   }
 });
 
-test("no em dashes in visible copy", () => {
-  for (const { file, html } of pages) assert.ok(!html.includes("—"), file);
+test("the key-copy check ignores the <head>", () => {
+  const html = '<html><head><meta name="description" content="13 applications"><title>13 applications</title></head><body><p>2,200</p></body></html>';
+  assert.ok(!bodyOf(html).includes("13 applications"));
+  assert.ok(bodyOf(html).includes("2,200"));
+});
+
+// Copy built in JavaScript (Fig. 1 and Fig. 2 labels, stage names) is visible too.
+const EM_DASH = /—|\\u2014|&mdash;|&#8212;|&#x2014;/i;
+test("no em dashes in visible copy, in the HTML or in text built by the scripts", () => {
+  for (const { file, html } of pages) assert.doesNotMatch(html, EM_DASH, file);
+  assert.ok(scripts.some((f) => rel(f) === "assets/js/bars.js") && scripts.some((f) => rel(f) === "assets/js/lib/pipeline-core.js"), "scripts are scanned");
+  for (const f of scripts) assert.doesNotMatch(readFileSync(f, "utf8"), EM_DASH, rel(f));
+  assert.match("A — B", EM_DASH);
+  assert.match(String.raw`"A — B"`, EM_DASH);
+});
+
+// Screen readers should hear each caption once: the figure takes its name from its own figcaption,
+// and drawings inside it are hidden because the caption, key and caption fallback already say what they show.
+test("every figure has exactly one accessible name, from its own caption", () => {
+  for (const { file, html } of pages) {
+    const refs = [...html.matchAll(/aria-labelledby="([^"]+)"/g)].map((m) => m[1]);
+    for (const id of new Set(refs)) assert.equal(refs.filter((r) => r === id).length, 1, `${file}: #${id} names more than one element`);
+    for (const [fig] of html.matchAll(/<figure\b[\s\S]*?<\/figure>/g)) {
+      const open = fig.match(/^<figure\b[^>]*>/)[0];
+      const named = (open.match(/aria-labelledby="([^"]+)"/) || [])[1];
+      assert.ok(named, `${file}: ${open} has no aria-labelledby`);
+      assert.match(fig, new RegExp(`<figcaption\\b[^>]*id="${named}"`), `${file}: ${open} is not named by its own figcaption`);
+      for (const [svg] of fig.matchAll(/<svg\b[^>]*>/g)) {
+        assert.match(svg, /aria-hidden="true"/, `${file}: ${svg} should be hidden`);
+        assert.doesNotMatch(svg, /role="img"|aria-label/, `${file}: ${svg} gives the figure a second name`);
+      }
+    }
+  }
+  for (const f of ["assets/js/bars.js", "assets/js/pipeline.js"]) assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /el\("title"/, `${f} adds a <title> to a hidden drawing`);
+});
+
+test("the README has no personal file paths", () => {
+  assert.doesNotMatch(readFileSync(join(ROOT, "README.md"), "utf8"), /[A-Z]:\\Users\\|\/Users\//i);
 });
 
 test("every local href and src resolves", () => {

@@ -64,8 +64,8 @@
         <div class="wrap">
           <figure class="fig" aria-labelledby="fig1">
             <div>
-              <svg class="wide" id="pipe-wide" role="img" aria-labelledby="fig1"></svg>
-              <svg class="tall" id="pipe-tall" role="img" aria-labelledby="fig1"></svg>
+              <svg class="wide" id="pipe-wide" aria-hidden="true"></svg>
+              <svg class="tall" id="pipe-tall" aria-hidden="true"></svg>
             </div>
             <ol class="key" id="key">
               <li><span class="num">1</span><span>Reads Gmail with read-only access. It never sends, deletes or moves mail.</span></li>
@@ -107,10 +107,10 @@
         <h2 class="h2" id="h-bot">Trading bot</h2>
         <p>Trades a £200 paper account in US stocks, one decision a day. Before any real money, it had to beat simply holding an index fund. It didn't, and I kept that result.</p>
       </div>
-      <figure class="bars" data-reveal aria-labelledby="fig2"><svg id="bars" data-bars role="img" aria-labelledby="fig2"></svg>
+      <figure class="bars" data-reveal aria-labelledby="fig2"><svg id="bars" data-bars aria-hidden="true"></svg>
         <figcaption class="figcap" id="fig2"><b>Fig. 2</b> Total return out of sample, January 2021 to May 2025, on a $260 budget.<span class="fallback"> Buy-and-hold SPY +64.9%; my breakout strategy +25.1%; with news sentiment +28.4%, which didn't hold up, so it stays off.</span></figcaption></figure>
-      <figure class="dash"><img src="/assets/img/bot-dashboard.webp" width="1320" height="950" loading="lazy" decoding="async" alt="The bot's read-only dashboard on its paper account: a Paper Trading banner, the risk state with its figures blurred, and a chart of the bot's equity against SPY since 20 November 2026.">
-        <figcaption class="figcap">The bot's own dashboard, paper account. Balances and run times are blurred.</figcaption></figure>
+      <figure class="dash" aria-labelledby="fig-dash"><img src="/assets/img/bot-dashboard.webp" width="1320" height="950" loading="lazy" decoding="async" alt="The bot's read-only dashboard on its paper account: a Paper Trading banner, the risk state with its figures blurred, and a chart of the bot's equity against SPY since 20 November 2026.">
+        <figcaption class="figcap" id="fig-dash">The bot's own dashboard, paper account. Balances and run times are blurred.</figcaption></figure>
       <ul class="rules">
         <li><span class="num">948</span> tests, built in 7 test-first phases</li>
         <li>Runs by itself every trading day</li>

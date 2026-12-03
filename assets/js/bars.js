@@ -13,7 +13,8 @@ const RETURNS = [SPY, MINE, NEWS];
 for (const svg of document.querySelectorAll("svg[data-bars]")) {
   svg.setAttribute("viewBox", "0 0 760 250");
   const g = el("g", {});
-  svg.append(el("title", {}, `Bar chart: ${RETURNS.map((r) => `${r.label} +${r.value}%`).join(", ")}; news sentiment is left off`), g);
+  // The chart is hidden from screen readers (aria-hidden): the caption states the same returns in words.
+  svg.append(g);
   const x0 = 190, k = 7.6;
   for (let t = 0; t <= 70; t += 10) {
     const x = x0 + t * k;
